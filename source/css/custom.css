@@ -438,3 +438,24 @@ body {
   color: var(--reading-accent) !important;
   transform: none;
 }
+
+/* Achuan-inspired low-elevation card shadows.
+   Butterfly's default shadows spread 6px in every direction; keep them tight
+   and gently weighted toward the bottom instead. */
+:root {
+  --card-box-shadow: 0 2px 4px rgba(0, 0, 0, .075), 0 0 0 1px rgba(0, 0, 0, .025);
+  --card-hover-box-shadow: 0 4px 10px rgba(0, 0, 0, .095), 0 0 0 1px rgba(0, 0, 0, .04);
+}
+
+html[data-theme="dark"] {
+  --card-box-shadow: 0 2px 5px rgba(0, 0, 0, .22), 0 0 0 1px rgba(255, 255, 255, .045);
+  --card-hover-box-shadow: 0 4px 11px rgba(0, 0, 0, .30), 0 0 0 1px rgba(255, 255, 255, .065);
+}
+
+/* Retain a calm hover instead of lifting every article card. */
+#recent-posts > .recent-post-items .recent-post-item {
+  transition: box-shadow .28s ease, transform .28s ease;
+}
+#recent-posts > .recent-post-items .recent-post-item:hover {
+  transform: none;
+}
