@@ -546,7 +546,7 @@ html[data-theme="dark"] {
   gap: 6px 22px;
   margin: 0;
   color: var(--reading-muted);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -564,10 +564,10 @@ html[data-theme="dark"] {
   color: var(--reading-accent);
 }
 
-/* Category labels match the mobile typography on every screen size. */
+/* Match category labels and dates to the 13px tags across screen sizes. */
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .article-meta-wrap a.article-meta__categories,
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .article-meta-wrap .fa-folder {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .index-card-tags {
