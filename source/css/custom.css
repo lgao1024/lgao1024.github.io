@@ -850,8 +850,7 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
   animation: none !important;
 }
 
-/* Soft staggered entrance; use independent translate so a hovered card
-   can retain its -2px hover transform without jumping after the load animation. */
+/* Visible 24px entrance; hover lift is gated until 100ms after each card finishes. */
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) {
   animation: homepageCardRise .9s cubic-bezier(.22, .61, .36, 1) backwards;
 }
@@ -879,7 +878,7 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
 @keyframes homepageCardRise {
   from {
     opacity: 0;
-    translate: 0 2px;
+    translate: 0 24px;
   }
   to {
     opacity: 1;
@@ -891,4 +890,11 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
   #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) {
     animation: none !important;
   }
+}
+
+/* Delay the card-level hover lift and shadow until its entrance finishes + 100ms.
+   The JS gate only activates when the script is running; links stay clickable. */
+#recent-posts.card-hover-gated > .recent-post-items > .recent-post-item:not(.ads-wrap):not(.hover-ready):hover {
+  transform: none;
+  box-shadow: var(--card-box-shadow);
 }
