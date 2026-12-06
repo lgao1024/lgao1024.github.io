@@ -5,6 +5,8 @@ favicon: /img/favicon.ico
 menu:
   首页: / || fas fa-house
   文章: /archives/ || fas fa-book-open
+  分类: /categories/ || fas fa-folder-open
+  标签: /tags/ || fas fa-tags
   关于: /about/ || fas fa-user
 
 nav:
@@ -41,26 +43,28 @@ cover:
   aside_enable: false
   archives_enable: false
 
-# 侧栏：仅保留作者卡片
+# 侧栏：分类索引 + 标签索引；个人介绍保留在“关于”页面
 aside:
   enable: true
   mobile: false
   card_author:
-    enable: true
-    description: 记录学习、研究与技术实践
-    button:
-      enable: true
-      icon: fa-brands fa-github
-      text: GitHub
-      link: https://github.com/lgao1024
+    enable: false
   card_announcement:
     enable: false
   card_recent_post:
     enable: false
   card_categories:
-    enable: false
+    enable: true
+    limit: 0
+    expand: none
+    sort_order: 1
   card_tags:
-    enable: false
+    enable: true
+    limit: 0
+    color: false
+    orderby: name
+    order: 1
+    sort_order: 2
   card_archives:
     enable: false
   card_webinfo:
@@ -118,6 +122,6 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css" media="print" onload="this.media='all'">
     - <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css"></noscript>
-    - <link rel="stylesheet" href="/css/custom.css?v=9">
+    - <link rel="stylesheet" href="/css/custom.css?v=10">
   bottom:
     - <script src="/js/docked-title.js?v=1" defer></script>

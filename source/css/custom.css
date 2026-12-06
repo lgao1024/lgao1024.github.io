@@ -345,3 +345,96 @@ body {
   #recent-posts > .recent-post-items .recent-post-item .recent-post-info > .article-meta-wrap a,
   #post-info #post-meta { font-size: 12px; }
 }
+
+/* Sidebar taxonomy indexes: compact lists and a restrained tag cloud. */
+#aside-content .card-categories .item-headline,
+#aside-content .card-tags .item-headline {
+  margin-bottom: 10px;
+  color: var(--reading-muted);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#aside-content .card-categories ul.card-category-list > li > a {
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+  padding: 5px 7px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+#aside-content .card-categories ul.card-category-list > li > a::before {
+  content: "\f07b";
+  flex: none;
+  color: var(--reading-muted);
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
+  font-size: 14px;
+  font-weight: 900;
+}
+
+#aside-content .card-categories .card-category-list-name {
+  color: var(--reading-text);
+}
+#aside-content .card-categories .card-category-list-count {
+  color: var(--reading-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#aside-content .card-categories ul.card-category-list li a:hover {
+  background: var(--text-bg-hover);
+  color: var(--reading-text);
+  padding-left: 7px;
+  padding-right: 7px;
+}
+#aside-content .card-categories ul.card-category-list li a:hover .card-category-list-name,
+#aside-content .card-categories ul.card-category-list li a:hover::before {
+  color: var(--reading-accent);
+}
+
+#aside-content .card-tags .card-tag-cloud {
+  line-height: 1.7;
+}
+#aside-content .card-tags .card-tag-cloud a {
+  color: var(--reading-text) !important;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+#aside-content .card-tags .card-tag-cloud a:hover {
+  color: var(--reading-accent) !important;
+}
+
+/* Taxonomy overview pages: text-forward styling inspired by Achuan-2. */
+#page .category-lists .category-list {
+  padding-left: 0;
+  list-style: none;
+}
+#page .category-lists .category-list-item {
+  padding: 5px 4px;
+  color: var(--reading-text);
+  font-size: 16px;
+}
+#page .category-lists .category-list-link {
+  color: var(--reading-text);
+}
+#page .category-lists .category-list-link:hover {
+  color: var(--reading-accent);
+}
+#page .category-lists .category-list-count {
+  color: var(--reading-muted);
+  font-size: 14px;
+}
+#page .tag-cloud-list a {
+  margin: 3px 5px;
+  padding: 3px 6px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--reading-text) !important;
+  font-weight: 400;
+}
+#page .tag-cloud-list a:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--reading-accent) !important;
+  transform: none;
+}
