@@ -22,7 +22,7 @@
   function applyColors() {
     document.querySelectorAll('#aside-content .card-tags .card-tag-cloud a')
       .forEach(link => {
-        const index = hashTag(link.textContent.trim()) % palette.length;
+        const index = hashTag(link.dataset.tagLabel || link.textContent.trim()) % palette.length;
         const [light, dark] = palette[index];
         link.style.setProperty('--tag-cloud-color', light);
         link.style.setProperty('--tag-cloud-color-dark', dark);

@@ -1,14 +1,29 @@
-/* Stable fisheye tag interaction: transform-only magnification and neighbor squeeze.
- * Geometry is measured from the ORIGINAL inline layout, never from transformed
- * positions. The active label is anchored; closer neighbors compress more.
+/* Per-grapheme fisheye: keep the real text and line breaks untouched.
+ * An aria-hidden visual glyph layer morphs smoothly between hovered labels;
+ * each character has its own position-dependent scale, squeeze and drift.
  */
 (() => {
   const SELECTOR = '#aside-content .card-tags .card-tag-cloud';
-  const ACTIVE_SCALE = 1.23;
-  const RADIUS = 150;
-  const SQUEEZE_X = .28;
-  const SQUEEZE_Y = .065;
+  const NEIGHBOR_RADIUS = 150;
   let dispose = () => {};
+
+  const smoothstep = value => {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  };
+
+  const graphemes = text => {
+    if (typeof Intl.Segmenter === 'function') {
+      return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)]
+        .map(part => ({ text: part.segment, index: part.index }));
+    }
+    let index = 0;
+    return [...text].map(character => {
+      const item = { text: character, index };
+      index += character.length;
+      return item;
+    });
+  };
 
   function init() {
     dispose();
@@ -16,163 +31,194 @@
 
     const cloud = document.querySelector(SELECTOR);
     if (!cloud || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const links = Array.from(cloud.querySelectorAll('a'));
+    const links = [...cloud.querySelectorAll('a')];
     if (!links.length) return;
 
     const controller = new AbortController();
     const { signal } = controller;
-    let items = [];
     let active = null;
     let focused = null;
-    let frame = null;
+    let rebuildFrame = null;
+    const items = [];
 
-    function measure() {
-      // offsetLeft/Top and offsetWidth/Height are unaffected by transforms:
-      // labels stay on the same lines even while the fish-eye effect animates.
-      items = links.map(link => {
-        const left = link.offsetLeft;
-        const top = link.offsetTop;
-        const width = link.offsetWidth;
-        const height = link.offsetHeight;
-        return {
-          link, left, top, width, height,
-          right: left + width,
-          bottom: top + height,
-          x: left + width / 2,
-          y: top + height / 2
-        };
-      });
-    }
+    // Measure actual rendered glyph locations via DOM Range before adding
+    // overlays. The original text remains accessible and occupies its usual
+    // layout space, so no font-size changes or line wrapping can occur.
+    links.forEach(link => {
+      const textNode = [...link.childNodes].find(node =>
+        node.nodeType === 3 && node.textContent.trim()
+      );
+      if (!textNode) return;
 
-    const distanceToPoint = (item, x, y) => Math.hypot(
-      Math.max(item.left - x, 0, x - item.right),
-      Math.max(item.top - y, 0, y - item.bottom)
-    );
+      link.dataset.tagLabel = link.textContent.trim();
+      const linkRect = link.getBoundingClientRect();
+      const range = document.createRange();
+      const glyphs = [];
 
-    function pickTag(x, y) {
-      let closest = null;
-      let nearest = Infinity;
-      for (const item of items) {
-        const distance = distanceToPoint(item, x, y);
-        if (distance < nearest) {
-          closest = item;
-          nearest = distance;
-        }
+      for (const part of graphemes(textNode.textContent)) {
+        range.setStart(textNode, part.index);
+        range.setEnd(textNode, part.index + part.text.length);
+        const rect = range.getBoundingClientRect();
+        if (!rect.width || !rect.height) continue;
+        const visual = document.createElement('span');
+        visual.className = 'tag-cloud-glyph';
+        visual.setAttribute('aria-hidden', 'true');
+        visual.textContent = part.text;
+        visual.style.left = `${(rect.left - linkRect.left).toFixed(2)}px`;
+        visual.style.top = `${(rect.top - linkRect.top).toFixed(2)}px`;
+        glyphs.push({
+          visual,
+          x: link.offsetLeft + rect.left - linkRect.left,
+          y: link.offsetTop + rect.top - linkRect.top,
+          width: rect.width,
+          height: rect.height
+        });
       }
-      // In the small gaps between tags, keep the current target until the
-      // pointer clearly enters its neighbor's area (4px hysteresis).
-      if (active && closest?.link !== active) {
-        const previous = items.find(item => item.link === active);
-        if (previous && distanceToPoint(previous, x, y) <= nearest + 4 &&
-            distanceToPoint(previous, x, y) < 14) {
-          return active;
-        }
-      }
-      return nearest <= 9 ? closest.link : null;
+      range.detach?.();
+      if (!glyphs.length) return;
+
+      const item = {
+        link, glyphs,
+        left: link.offsetLeft,
+        top: link.offsetTop,
+        right: link.offsetLeft + link.offsetWidth,
+        bottom: link.offsetTop + link.offsetHeight
+      };
+      items.push(item);
+      const overlay = document.createDocumentFragment();
+      glyphs.forEach(glyph => overlay.appendChild(glyph.visual));
+      link.appendChild(overlay);
+      link.classList.add('tag-glyph-ready');
+    });
+
+    if (!items.length) {
+      controller.abort();
+      return;
     }
 
-    function distanceBetween(a, b) {
-      const dx = Math.max(0, a.left - b.right, b.left - a.right);
-      const dy = Math.max(0, a.top - b.bottom, b.top - a.bottom);
-      return Math.hypot(dx, dy * 1.35);
-    }
-
-    function applyEffect(target, force = false) {
-      if (!force && active === target) return;
+    function deform(target) {
+      if (active === target) return;
       active = target;
       const anchor = items.find(item => item.link === target);
 
       for (const item of items) {
-        const { link } = item;
-        link.classList.toggle('tag-cloud-hovered', !!anchor && link === target);
-
+        const isActive = item === anchor;
+        item.link.classList.toggle('tag-cloud-hovered', isActive);
         if (!anchor) {
-          link.style.transform = '';
-          continue;
-        }
-        if (link === target) {
-          link.style.transform = `translate3d(0, -2px, 0) scale(${ACTIVE_SCALE})`;
+          item.glyphs.forEach(glyph => { glyph.visual.style.transform = ''; });
           continue;
         }
 
-        // Smooth proximity falloff based on original bounding-box edges.
-        // A long neighbor can be squeezed more than a shorter, farther one.
-        const distance = distanceBetween(anchor, item);
-        const t = Math.max(0, 1 - distance / RADIUS);
-        const influence = t * t * (3 - 2 * t);
-        if (influence < .001) {
-          link.style.transform = '';
+        if (isActive) {
+          // The very first glyph stays fixed. Subsequent glyphs progressively
+          // enlarge from the left edge; cumulative expansion pushes later
+          // glyphs right without shifting the entire word from its center.
+          const first = item.glyphs[0].x;
+          const last = item.glyphs[item.glyphs.length - 1].x;
+          const span = Math.max(last - first, 1);
+          let accumulated = 0;
+          item.glyphs.forEach(glyph => {
+            const progress = item.glyphs.length === 1
+              ? 1 : Math.max(0, Math.min(1, (glyph.x - first) / span));
+            const strength = smoothstep(progress);
+            const sx = 1 + .26 * strength;
+            const sy = 1 + .32 * strength;
+            const tx = accumulated + 6 * progress * progress;
+            const ty = -3 * strength;
+            const skew = 3.5 * strength;
+            glyph.visual.style.transform =
+              `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) skewX(${skew.toFixed(2)}deg)`;
+            accumulated += (sx - 1) * glyph.width;
+          });
           continue;
         }
 
-        const sx = 1 - SQUEEZE_X * influence;
-        const sy = 1 - SQUEEZE_Y * influence;
-        const dx = item.x - anchor.x;
-        const dy = item.y - anchor.y;
-        const sameRow = Math.abs(dy) < (anchor.height + item.height) * .4;
-        const horizontalGap = Math.max(0, Math.abs(dx) - (anchor.width + item.width) / 2);
-        const growth = (ACTIVE_SCALE - 1) * anchor.width / 2;
-        const saved = (1 - sx) * item.width / 2;
-        const necessaryPush = sameRow ? Math.max(0, growth - saved - horizontalGap + 3) : 0;
-        const tx = Math.sign(dx) * Math.min(18, (2 + necessaryPush) * influence);
-        const ty = Math.sign(dy) * (sameRow ? 0 : 3 * influence);
+        // Distance is calculated PER GLYPH from the selected tag's original
+        // rectangle. Two letters in one nearby label can compress differently.
+        item.glyphs.forEach(glyph => {
+          const left = glyph.x;
+          const top = glyph.y;
+          const right = left + glyph.width;
+          const bottom = top + glyph.height;
+          const dx = Math.max(0, anchor.left - right, left - anchor.right);
+          const dy = Math.max(0, anchor.top - bottom, top - anchor.bottom);
+          const distance = Math.hypot(dx, dy * 1.35);
+          const strength = smoothstep(1 - distance / NEIGHBOR_RADIUS);
+          if (strength < .001) {
+            glyph.visual.style.transform = '';
+            return;
+          }
 
-        link.style.transform =
-          `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+          const centerX = left + glyph.width / 2;
+          const centerY = top + glyph.height / 2;
+          const anchorX = (anchor.left + anchor.right) / 2;
+          const anchorY = (anchor.top + anchor.bottom) / 2;
+          const sx = 1 - .30 * strength;
+          const sy = 1 - .12 * strength;
+          const tx = Math.sign(centerX - anchorX) * 7 * strength;
+          const ty = Math.sign(centerY - anchorY) * 2.5 * strength;
+          const skew = Math.sign(centerX - anchorX) * 4 * strength;
+
+          glyph.visual.style.transform =
+            `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) skewX(${skew.toFixed(2)}deg)`;
+        });
       }
     }
 
-    function onPointerMove(event) {
-      if (event.pointerType === 'touch' || focused) return;
-      const rect = cloud.getBoundingClientRect();
-      applyEffect(pickTag(event.clientX - rect.left, event.clientY - rect.top));
+    function pointerTarget(event) {
+      const link = event.target.closest?.('a');
+      return link && cloud.contains(link) ? link : null;
     }
 
-    cloud.addEventListener('pointermove', onPointerMove, { signal, passive: true });
+    // Stable original hit areas, not moving glyphs, determine the selection.
+    // Switching labels changes transform targets without first resetting.
+    cloud.addEventListener('pointerover', event => {
+      if (event.pointerType === 'touch' || focused) return;
+      const link = pointerTarget(event);
+      if (link) deform(link);
+    }, { signal });
+
     cloud.addEventListener('pointerleave', () => {
-      if (!focused) applyEffect(null);
+      if (!focused) deform(null);
     }, { signal });
 
     cloud.addEventListener('focusin', event => {
-      const link = event.target.closest('a');
-      if (!link || !cloud.contains(link)) return;
+      const link = pointerTarget(event);
+      if (!link) return;
       focused = link;
-      applyEffect(link);
+      deform(link);
     }, { signal });
     cloud.addEventListener('focusout', () => {
       requestAnimationFrame(() => {
-        if (!cloud.isConnected) return;
+        if (signal.aborted) return;
         const link = document.activeElement.closest?.('a');
         focused = link && cloud.contains(link) ? link : null;
-        if (focused) applyEffect(focused);
-        else applyEffect(null);
+        deform(focused);
       });
     }, { signal });
 
-    function remeasure() {
-      if (frame !== null) cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        frame = null;
-        measure();
-        applyEffect(active, true);
-      });
-    }
-
-    window.addEventListener('resize', remeasure, { signal, passive: true });
-    document.fonts?.ready.then(() => {
-      if (!signal.aborted) remeasure();
-    });
-
-    measure();
-    dispose = () => {
-      controller.abort();
-      if (frame !== null) cancelAnimationFrame(frame);
-      items.forEach(item => {
-        item.link.style.transform = '';
-        item.link.classList.remove('tag-cloud-hovered');
+    const rebuild = () => {
+      if (rebuildFrame !== null) cancelAnimationFrame(rebuildFrame);
+      rebuildFrame = requestAnimationFrame(() => {
+        if (!signal.aborted) init();
       });
     };
+    window.addEventListener('resize', rebuild, { signal, passive: true });
+    // Rebuild only when fonts actually finish loading; .ready on each
+    // rebuild would resolve immediately and cause an endless init loop.
+    document.fonts?.addEventListener?.('loadingdone', rebuild, { signal });
+
+    dispose = () => {
+      controller.abort();
+      if (rebuildFrame !== null) cancelAnimationFrame(rebuildFrame);
+      items.forEach(item => {
+        item.glyphs.forEach(glyph => glyph.visual.remove());
+        item.link.classList.remove('tag-glyph-ready', 'tag-cloud-hovered');
+      });
+    };
+
+    const hovered = links.find(link => link.matches(':hover'));
+    if (hovered) deform(hovered);
   }
 
   document.addEventListener('pjax:complete', init);
@@ -180,7 +226,6 @@
     dispose();
     dispose = () => {};
   });
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init, { once: true });
   } else {

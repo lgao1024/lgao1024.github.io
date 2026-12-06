@@ -467,8 +467,8 @@ body {
 }
 
 /* Achuan-2's tag index: plain word cloud with font size tied to frequency. */
-/* Anchored fisheye: compress neighbors based on their distance from the
-   selected label. Transform-only movement keeps line wraps and hit zones stable. */
+/* Per-character tag fisheye: the original text determines layout and hit areas.
+   Visual glyphs animate independently without shifting line breaks. */
 #aside-content .card-tags .card-tag-cloud {
   position: relative;
   margin: 0;
@@ -483,7 +483,6 @@ body {
 }
 #aside-content .card-tags .card-tag-cloud a {
   position: relative;
-  z-index: 0;
   display: inline-block;
   padding: 0;
   margin-right: 5px;
@@ -493,13 +492,34 @@ body {
   vertical-align: baseline;
   text-decoration: none;
   box-shadow: none !important;
-  transform-origin: center center;
-  transition: transform .38s cubic-bezier(.22, 1, .36, 1);
+  transform: none !important;
 }
 #aside-content .card-tags .card-tag-cloud a:hover,
 #aside-content .card-tags .card-tag-cloud a.tag-cloud-hovered {
   color: var(--tag-cloud-color, #4d4d4d) !important;
   text-decoration: none;
+}
+#aside-content .card-tags .card-tag-cloud a.tag-glyph-ready {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+#aside-content .card-tags .card-tag-cloud a .tag-cloud-glyph {
+  position: absolute;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+  font: inherit;
+  line-height: inherit;
+  color: var(--tag-cloud-color, #4d4d4d) !important;
+  -webkit-text-fill-color: var(--tag-cloud-color, #4d4d4d);
+  transform-origin: left center;
+  transition: transform .44s cubic-bezier(.22, 1, .36, 1);
+}
+html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a .tag-cloud-glyph {
+  color: var(--tag-cloud-color-dark, #b3b3b3) !important;
+  -webkit-text-fill-color: var(--tag-cloud-color-dark, #b3b3b3);
 }
 #aside-content .card-tags .card-tag-cloud a.tag-cloud-hovered {
   z-index: 2;
@@ -941,9 +961,9 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
   translate: 0 24px;
 }
 
-/* Respect reduced-motion settings, including when using keyboard focus. */
+/* Respect reduced-motion preferences and leave original text visible. */
 @media (prefers-reduced-motion: reduce) {
-  #aside-content .card-tags .card-tag-cloud a {
+  #aside-content .card-tags .card-tag-cloud a .tag-cloud-glyph {
     transition: none !important;
   }
 }
