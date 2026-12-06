@@ -391,12 +391,31 @@ body {
   box-shadow: 0 2px 4px rgba(0, 0, 0, .10);
   transition: none;
 }
-#aside-content .card-categories ul.card-category-list > li > a {
+/* The folder sits outside the link; only name + count are clickable. */
+#aside-content .card-categories ul.card-category-list > li.card-category-list-item {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 7px;
   margin: 8px 0;
+  flex-wrap: wrap;
+}
+#aside-content .card-categories ul.card-category-list > li.card-category-list-item::before {
+  content: "\f07b";
+  flex: 0 0 18px;
+  color: #4d4d4d;
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
+  font-size: 17px;
+  font-weight: 400;
+  text-align: center;
+}
+#aside-content .card-categories ul.card-category-list > li.card-category-list-item > a {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: calc(100% - 25px);
+  gap: 0;
+  margin: 0;
   padding: 0 !important;
   background: transparent !important;
   color: #4d4d4d;
@@ -405,14 +424,11 @@ body {
   line-height: 1.5;
   transition: color .2s ease-out;
 }
+#aside-content .card-categories ul.card-category-list > li.card-category-list-item > ul.card-category-list.child {
+  flex: 0 0 100%;
+}
 #aside-content .card-categories ul.card-category-list > li > a::before {
-  content: "\f07b";
-  flex: 0 0 18px;
-  color: currentColor;
-  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
-  font-size: 17px;
-  font-weight: 400;
-  text-align: center;
+  content: none;
 }
 #aside-content .card-categories .card-category-list-name {
   flex: 0 1 auto !important;
@@ -426,7 +442,7 @@ body {
 #aside-content .card-categories .card-category-list-count {
   flex: 0 0 auto;
   width: auto !important;
-  margin-left: -5px;
+  margin-left: 0;
   color: inherit;
   font-size: inherit;
   font-variant-numeric: tabular-nums;
@@ -438,12 +454,12 @@ body {
 #aside-content .card-categories .card-category-list-count::after {
   content: ")";
 }
-/* Butterfly's native hover color is white, which hides the folder and count.
-   Keep them dark, while only the category name turns blue and underlined. */
+/* Highlight both the category label and its (count); leave folder neutral. */
 #aside-content .card-categories ul.card-category-list > li.card-category-list-item > a:hover {
-  color: #4d4d4d !important;
+  color: var(--reading-accent) !important;
 }
-#aside-content .card-categories ul.card-category-list > li > a:hover .card-category-list-name {
+#aside-content .card-categories ul.card-category-list > li > a:hover .card-category-list-name,
+#aside-content .card-categories ul.card-category-list > li > a:hover .card-category-list-count {
   color: var(--reading-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -488,8 +504,11 @@ html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > 
 html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a {
   color: var(--tag-cloud-color-dark, #b3b3b3) !important;
 }
+html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li.card-category-list-item::before {
+  color: #b3b3b3;
+}
 html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li.card-category-list-item > a:hover {
-  color: #b3b3b3 !important;
+  color: var(--reading-accent) !important;
 }
 html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a:hover {
   color: var(--reading-accent) !important;
