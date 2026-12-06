@@ -112,3 +112,63 @@ html[data-theme="dark"] #footer a {
     transition: none !important;
   }
 }
+
+
+/* Article title docks into the existing navbar after the hero heading scrolls away. */
+#nav .nav-post-title {
+  position: absolute;
+  left: 50%;
+  max-width: min(48vw, 680px);
+  overflow: hidden;
+  color: var(--font-color);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 9px);
+  transition:
+    opacity .32s ease,
+    transform .4s cubic-bezier(.22, 1, .36, 1),
+    visibility .32s;
+}
+
+#page-header.post-title-docked #nav .nav-post-title {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 768px) {
+  /* On narrow screens, use the brand's space instead of covering nav buttons. */
+  #nav .nav-post-title {
+    left: 16px;
+    font-size: 15px;
+    text-align: left;
+    transform: translateY(9px);
+  }
+
+  #page-header.post-title-docked #nav .nav-post-title {
+    transform: translateY(0);
+  }
+
+  #nav #blog-info .nav-site-title {
+    transition: opacity .28s ease, color .42s ease !important;
+  }
+
+  #page-header.post-title-docked #nav #blog-info .nav-site-title {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav .nav-post-title,
+  #nav #blog-info .nav-site-title {
+    transition: none !important;
+  }
+}
