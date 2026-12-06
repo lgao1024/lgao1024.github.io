@@ -1,4 +1,4 @@
-/* Stagger card entrances; a hovered card animates into hover before the next starts. */
+/* Keep 200ms start cadence: hovered card completes its hover transition in that beat. */
 (() => {
   const DURATION = 600;
   const STAGGER = 200;
@@ -40,9 +40,9 @@
       item.animation = null;
       item.card.classList.remove('card-enter-pending');
 
-      // A hovered card postpones the next entrance until the hover
-      // animation finishes; then a fresh 200ms interval begins.
-      if (scheduleAfterHover) scheduleNext();
+      // The hover animation itself takes one 200ms beat. Resume as soon
+      // as it ends, rather than adding a second 200ms wait.
+      if (scheduleAfterHover) startNext();
     }
 
     function animateHover(index, fromCurrent = false) {
@@ -50,8 +50,10 @@
       const item = states[index];
       if (item.status === 'done' || item.status === 'hover-playing') return;
 
-      // Pause the ordinary stagger while this card enters hover.
-      if (timer !== null) {
+      // Only the most recently started card controls the next entrance.
+      // Hovering an older, already-playing card must not reset the schedule.
+      const controlsNext = index === nextIndex - 1 && nextIndex < states.length;
+      if (controlsNext && timer !== null) {
         clearTimeout(timer);
         timer = null;
       }
@@ -87,12 +89,12 @@
           boxShadow: hoverShadow
         }
       ], {
-        duration: DURATION,
+        duration: STAGGER,
         easing: 'cubic-bezier(.22, .61, .36, 1)',
         fill: 'both'
       });
       item.animation = animation;
-      animation.finished.then(() => finish(index, true), () => {});
+      animation.finished.then(() => finish(index, controlsNext), () => {});
     }
 
     function startNext() {
