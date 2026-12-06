@@ -1,18 +1,13 @@
-/* 示例：自定义博客标题样式 */
-.site-title {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #667eea;
-  }
-  
-  /* 示例：自定义链接颜色 */
-  a {
-    color: #7c3aed;
-    text-decoration: none;
-  }
-  
-  a:hover {
-    color: #f093fb;
-    text-decoration: underline;
-  }
-  
+
+/* 首页文章卡片自适应高度 */
+#recent-posts > .recent-post-items .recent-post-item {
+  height: auto;
+  min-height: 0;
+}
+
+/* 缩小文章内部留白 */
+#recent-posts > .recent-post-items
+.recent-post-item .recent-post-info {
+  min-height: 0;
+  padding: 28px 32px;
+}
