@@ -447,26 +447,32 @@ body {
   }
 }
 
-/* Rounded cards: clearer downward shadow without the wide grey halo. */
+/* Match Achuan-2's published Stellar 1.28 post-card elevation:
+   normal: 0 1px 2px rgba(0,0,0,.1)
+   hover:  0 12px 20px -4px rgba(0,0,0,.15), translateY(-2px)
+   source: Achuan-2/Achuan-2.github.io, public/css/main.css, .post-list .post-card.
+   The visible lift comes from contrast between these two states, not
+   from a strong permanent shadow. */
 :root {
-  --card-box-shadow: 0 4px 11px rgba(28, 39, 52, .12), 0 1px 3px rgba(28, 39, 52, .035);
-  --card-hover-box-shadow: 0 12px 28px rgba(28, 39, 52, .17), 0 4px 9px rgba(28, 39, 52, .075);
-}
-html[data-theme="dark"] {
-  --card-box-shadow: 0 4px 11px rgba(0, 0, 0, .28), 0 0 0 1px rgba(255, 255, 255, .045);
-  --card-hover-box-shadow: 0 12px 28px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .065);
+  --card-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .1);
+  --card-hover-box-shadow: 0 12px 20px -4px rgba(0, 0, 0, .15);
 }
 
-/* A slower ease-out yields a more natural lift and settle on hover. */
+/* Keep a neutral, readable shadow in dark mode rather than Stellar's
+   cyan glow, which would clash with this site's blue-gray palette. */
+html[data-theme="dark"] {
+  --card-box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+  --card-hover-box-shadow: 0 12px 20px -4px rgba(0, 0, 0, .45);
+}
+
 #recent-posts > .recent-post-items .recent-post-item,
 #aside-content .card-widget,
 #content-inner.layout > div:first-child:not(.nc) {
-  transition:
-    box-shadow .56s cubic-bezier(.22, 1, .36, 1),
-    transform .56s cubic-bezier(.22, 1, .36, 1);
+  border-radius: 12px;
+  transition: box-shadow .2s ease-out, transform .2s ease-out;
 }
 #recent-posts > .recent-post-items .recent-post-item:hover {
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
