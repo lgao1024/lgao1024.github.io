@@ -67,3 +67,31 @@ html[data-theme="dark"] #footer a {
   }
   #aside-content { display: none; }
 }
+/* Remove the decorative down-arrow: the hero is now short enough without it. */
+#page-header #scroll-down {
+  display: none !important;
+}
+
+/* Keep navigation at the top of its header; never turn it into a floating bar. */
+#page-header:not(.fixed) #nav {
+  position: absolute !important;
+  top: 0 !important;
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transition: opacity .25s ease !important;
+}
+
+/* Plain headers need a light surface behind their navigation. */
+#page-header.not-top-img:not(.fixed) #nav {
+  background: rgba(255,255,255,.94) !important;
+}
+
+/* Avoid changing white navigation labels to dark colors mid-scroll on hero pages. */
+#page-header:not(.not-top-img):not(.fixed).nav-fixed #nav a,
+#page-header:not(.not-top-img):not(.fixed).nav-fixed #nav span.site-page,
+#page-header:not(.not-top-img):not(.fixed).nav-fixed #nav .site-name,
+#page-header:not(.not-top-img):not(.fixed).nav-fixed #nav #toggle-menu {
+  color: #f3f6fa !important;
+}

@@ -8,7 +8,8 @@ menu:
   关于: /about/ || fas fa-user
 
 nav:
-  fixed: true
+  fixed: false
+  display_post_title: false
 
 # 社交图标
 social:
