@@ -438,7 +438,11 @@ body {
 #aside-content .card-categories .card-category-list-count::after {
   content: ")";
 }
-#aside-content .card-categories ul.card-category-list > li > a:hover,
+/* Butterfly's native hover color is white, which hides the folder and count.
+   Keep them dark, while only the category name turns blue and underlined. */
+#aside-content .card-categories ul.card-category-list > li.card-category-list-item > a:hover {
+  color: #4d4d4d !important;
+}
 #aside-content .card-categories ul.card-category-list > li > a:hover .card-category-list-name {
   color: var(--reading-accent);
   text-decoration: underline;
@@ -482,7 +486,9 @@ html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > 
 html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a {
   color: #b3b3b3 !important;
 }
-html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li > a:hover,
+html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li.card-category-list-item > a:hover {
+  color: #b3b3b3 !important;
+}
 html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a:hover {
   color: var(--reading-accent) !important;
 }
