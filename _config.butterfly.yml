@@ -128,10 +128,10 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css" media="print" onload="this.media='all'">
     - <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css"></noscript>
-    - <link rel="stylesheet" href="/css/custom.css?v=43">
+    - <link rel="stylesheet" href="/css/custom.css?v=44">
   bottom:
     - <script src="/js/docked-title.js?v=1" defer></script>
     - <script src="/js/pagination-bounce.js?v=1" defer></script>
     - <script src="/js/card-entry.js?v=4" defer></script>
     - <script src="/js/tag-cloud-colors.js?v=1" defer></script>
-    - <script src="/js/tag-cloud-hover.js?v=1" defer></script>
+    - <script src="/js/tag-cloud-hover.js?v=2" defer></script>

@@ -466,7 +466,7 @@ body {
 }
 
 /* Achuan-2's tag index: plain word cloud with font size tied to frequency. */
-/* Colored tag cloud: gentle fisheye hover, with each label retaining its color. */
+/* Colored tag cloud: pronounced fisheye hover, retaining each label's color. */
 #aside-content .card-tags .card-tag-cloud {
   position: relative;
   margin: 0;
@@ -492,9 +492,9 @@ body {
   transform-origin: center;
   will-change: transform, filter, opacity;
   transition:
-    transform .22s cubic-bezier(.22, 1, .36, 1),
-    filter .22s ease,
-    opacity .22s ease;
+    transform .28s cubic-bezier(.22, 1, .36, 1),
+    filter .28s ease,
+    opacity .28s ease;
 }
 #aside-content .card-tags .card-tag-cloud a:hover {
   color: var(--tag-cloud-color, #4d4d4d) !important;

@@ -1,8 +1,8 @@
-/* Fisheye-like hover: enlarge the selected tag and softly move its neighbors. */
+/* Fisheye hover (pronounced): enlarge the selected tag and bend the nearby text. */
 (() => {
   const SELECTOR = '#aside-content .card-tags .card-tag-cloud';
-  const RADIUS = 180;
-  const ACTIVE_SCALE = 1.22;
+  const RADIUS = 220;
+  const ACTIVE_SCALE = 1.35;
 
   function resetTag(tag) {
     tag.classList.remove('tag-cloud-hovered');
@@ -27,8 +27,8 @@
     tags.forEach(tag => {
       if (tag === activeTag) {
         tag.classList.add('tag-cloud-hovered');
-        tag.style.transform = `translate3d(0, -2px, 0) scale(${ACTIVE_SCALE})`;
-        tag.style.filter = 'saturate(1.08) brightness(1.02)';
+        tag.style.transform = `translate3d(0, -4px, 0) scale(${ACTIVE_SCALE})`;
+        tag.style.filter = 'saturate(1.18) brightness(1.04)';
         tag.style.opacity = '1';
         return;
       }
@@ -46,17 +46,17 @@
       }
 
       const strength = 1 - distance / RADIUS;
-      const push = 10 * strength;
+      const push = 20 * strength;
       const safeDistance = Math.max(distance, 1);
       const tx = (dx / safeDistance) * push;
-      const ty = (dy / safeDistance) * push * .45;
-      const scale = 1 + .14 * strength;
-      const skewX = (dx >= 0 ? 1 : -1) * 8 * strength;
-      const rotate = (dx >= 0 ? 1 : -1) * 2 * strength;
+      const ty = (dy / safeDistance) * push * .6;
+      const scale = 1 + .23 * strength;
+      const skewX = (dx >= 0 ? 1 : -1) * 12 * strength;
+      const rotate = (dx >= 0 ? 1 : -1) * 3 * strength;
 
       tag.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale}) skewX(${skewX}deg) rotate(${rotate}deg)`;
-      tag.style.filter = `saturate(${1 + .22 * strength})`;
-      tag.style.opacity = `${.88 + .12 * strength}`;
+      tag.style.filter = `saturate(${1 + .3 * strength})`;
+      tag.style.opacity = `${.9 + .1 * strength}`;
     });
   }
 
