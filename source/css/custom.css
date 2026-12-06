@@ -11,3 +11,29 @@
   min-height: 0;
   padding: 28px 32px;
 }
+
+
+/* 页脚：浅色模式 */
+#footer {
+  background: #f5f7fa !important;
+}
+
+#footer::before {
+  background: transparent !important;
+}
+
+#footer,
+#footer a {
+  color: #64748b !important;
+}
+
+/* 页脚：深色模式 */
+html[data-theme="dark"] #footer {
+  background: #171c26 !important;
+}
+
+html[data-theme="dark"] #footer,
+html[data-theme="dark"] #footer a {
+  color: #aab4c3 !important;
+}
+
