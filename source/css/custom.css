@@ -801,3 +801,20 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
   padding-top: 20px;
   scroll-margin-top: 60px;
 }
+
+/* Keep the homepage sidebar anchored 20px below the 60px fixed navbar.
+   If its content becomes taller than the viewport, scroll within the sidebar
+   instead of letting the sticky block drift or hiding lower widgets. */
+@media (min-width: 901px) {
+  #content-inner.layout:has(> #recent-posts) > #aside-content > .sticky_layout {
+    top: 80px;
+    transition: none;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  #content-inner.layout:has(> #recent-posts) > #aside-content > .sticky_layout > * {
+    flex-shrink: 0;
+  }
+}
