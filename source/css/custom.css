@@ -382,13 +382,14 @@ body {
   margin: 0;
 }
 
-/* Category panel matches the tag panel's subtle translucent background. */
+/* Both sidebar indices blend into the same page background. */
 #aside-content .card-categories ul.card-category-list {
   margin: 0;
   padding: 12px 20px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .6);
-  box-shadow: none;
+  border-radius: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
   transition: none;
 }
 /* The folder sits outside the link; only name + count are clickable. */
@@ -472,10 +473,11 @@ body {
   position: relative;
   margin: 0;
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 0;
   overflow: visible;
-  background: rgba(255, 255, 255, .6);
-  box-shadow: none;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -505,7 +507,7 @@ body {
 
 html[data-theme="dark"] #aside-content .card-categories ul.card-category-list,
 html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud {
-  background: var(--card-bg);
+  background: transparent !important;
 }
 html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li > a {
   color: #b3b3b3 !important;
