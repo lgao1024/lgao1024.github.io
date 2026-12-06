@@ -5,3 +5,5 @@ tags:
 ---
 
 This is the main simple test page!
+
+测试 GitHub Actions 自动部署。
