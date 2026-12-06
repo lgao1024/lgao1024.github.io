@@ -838,3 +838,7 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
 #page-header #nav.show {
   animation: none !important;
 }
+/* The theme initially sets #nav opacity to zero until JavaScript adds .show. */
+#page-header #nav {
+  opacity: 1 !important;
+}
