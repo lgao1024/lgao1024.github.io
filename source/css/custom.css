@@ -89,8 +89,7 @@ html[data-theme="dark"] #footer a {
     box-shadow .42s cubic-bezier(.25, .8, .25, 1),
     backdrop-filter .42s ease,
     -webkit-backdrop-filter .42s ease,
-    transform .42s cubic-bezier(.22, 1, .36, 1),
-    opacity .42s ease !important;
+    transform .42s cubic-bezier(.22, 1, .36, 1) !important;
 }
 
 #page-header #nav a,
@@ -830,4 +829,12 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
 }
 html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #recent-posts) #nav {
   background: rgba(18, 18, 18, .8) !important;
+}
+
+/* Disable Butterfly's header-effect entrance on every page (including pagination).
+   Both #page-header and #nav.show receive this slide-down keyframe by default.
+   Keep scroll-direction nav movement and ordinary link hover transitions. */
+#page-header:not(.full_page),
+#page-header #nav.show {
+  animation: none !important;
 }
