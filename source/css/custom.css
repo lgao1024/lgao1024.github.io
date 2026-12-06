@@ -757,6 +757,16 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
   animation: buttonIconBounce .6s ease-in-out;
 }
 
+/* Give page numbers the same bounce as the previous/next arrows. */
+.layout #pagination .pagination > .page-number .pagination-label {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+.layout #pagination .pagination > .page-number:hover .pagination-label {
+  animation: buttonIconBounce .6s ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .layout #pagination .pagination > *:not(.space),
   .layout #pagination .pagination > *:not(.space)::before {
@@ -767,6 +777,9 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
     transform: none;
   }
   .layout #pagination .pagination > a:not(.space):hover i {
+    animation: none;
+  }
+  .layout #pagination .pagination > .page-number:hover .pagination-label {
     animation: none;
   }
 }
