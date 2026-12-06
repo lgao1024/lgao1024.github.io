@@ -347,61 +347,144 @@ body {
   #post-info #post-meta { font-size: 12px; }
 }
 
-/* Sidebar taxonomy indexes: compact lists and a restrained tag cloud. */
+/* Achuan-2 inspired sidebar: separate text headings and quiet panels.
+   The widgets themselves are not hover-lift cards. */
+#aside-content .card-widget.card-categories,
+#aside-content .card-widget.card-tags,
+#aside-content .card-widget.card-categories:hover,
+#aside-content .card-widget.card-tags:hover {
+  padding: 0 !important;
+  margin-bottom: 22px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
 #aside-content .card-categories .item-headline,
 #aside-content .card-tags .item-headline {
-  margin-bottom: 10px;
-  color: var(--reading-muted);
-  font-size: 16px;
-  font-weight: 600;
-}
-
-#aside-content .card-categories ul.card-category-list > li > a {
-  align-items: center;
-  gap: 8px;
-  margin: 3px 0;
-  padding: 5px 7px;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-#aside-content .card-categories ul.card-category-list > li > a::before {
-  content: "\f07b";
-  flex: none;
-  color: var(--reading-muted);
-  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
-  font-size: 14px;
-  font-weight: 900;
-}
-
-#aside-content .card-categories .card-category-list-name {
-  color: var(--reading-text);
-}
-#aside-content .card-categories .card-category-list-count {
+  display: block;
+  margin: 0 0 10px;
+  padding: 0 16px;
   color: var(--reading-muted);
   font-size: 13px;
-  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 28px;
 }
-#aside-content .card-categories ul.card-category-list li a:hover {
-  background: var(--text-bg-hover);
-  color: var(--reading-text);
-  padding-left: 7px;
-  padding-right: 7px;
+#aside-content .card-categories .item-headline > i,
+#aside-content .card-tags .item-headline > i {
+  display: none;
 }
-#aside-content .card-categories ul.card-category-list li a:hover .card-category-list-name,
-#aside-content .card-categories ul.card-category-list li a:hover::before {
-  color: var(--reading-accent);
+#aside-content .card-categories .item-headline > span,
+#aside-content .card-tags .item-headline > span {
+  margin: 0;
 }
 
+/* Achuan-2's folder list: soft fixed shadow, 12px radius, 16px rows. */
+#aside-content .card-categories ul.card-category-list {
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .78);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .10);
+  transition: none;
+}
+#aside-content .card-categories ul.card-category-list > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  margin: 8px 0;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #4d4d4d;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  transition: color .2s ease-out;
+}
+#aside-content .card-categories ul.card-category-list > li > a::before {
+  content: "\f07b";
+  flex: 0 0 18px;
+  color: currentColor;
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
+  font-size: 17px;
+  font-weight: 400;
+  text-align: center;
+}
+#aside-content .card-categories .card-category-list-name {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  overflow: visible;
+  color: inherit;
+  text-overflow: clip;
+  white-space: normal;
+  word-break: break-word;
+}
+#aside-content .card-categories .card-category-list-count {
+  flex: 0 0 auto;
+  width: auto !important;
+  margin-left: -5px;
+  color: inherit;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+#aside-content .card-categories .card-category-list-count::before {
+  content: "(";
+}
+#aside-content .card-categories .card-category-list-count::after {
+  content: ")";
+}
+#aside-content .card-categories ul.card-category-list > li > a:hover,
+#aside-content .card-categories ul.card-category-list > li > a:hover .card-category-list-name {
+  color: var(--reading-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Achuan-2's tag index: plain word cloud with font size tied to frequency. */
 #aside-content .card-tags .card-tag-cloud {
-  line-height: 1.7;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .6);
+  box-shadow: none;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 #aside-content .card-tags .card-tag-cloud a {
-  color: var(--reading-text) !important;
+  display: inline;
+  padding: 0 3px 0 0;
+  color: #4d4d4d !important;
+  font-weight: 400;
+  line-height: 1.5;
   text-decoration: none;
-  transition: color .2s ease;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: color .2s ease-out;
 }
 #aside-content .card-tags .card-tag-cloud a:hover {
+  color: var(--reading-accent) !important;
+  text-decoration: none;
+}
+
+html[data-theme="dark"] #aside-content .card-categories ul.card-category-list,
+html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud {
+  background: var(--card-bg);
+}
+html[data-theme="dark"] #aside-content .card-categories ul.card-category-list {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+}
+html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li > a,
+html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a {
+  color: #b3b3b3 !important;
+}
+html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li > a:hover,
+html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a:hover {
   color: var(--reading-accent) !important;
 }
 
