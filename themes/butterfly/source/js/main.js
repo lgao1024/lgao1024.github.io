@@ -468,8 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollTask = btf.throttle(() => {
       const currentTop = window.scrollY || document.documentElement.scrollTop
       const isDown = scrollDirection(currentTop)
-      // Change the bar near the end of the banner instead of immediately on scroll.
-      if (currentTop > Math.max(56, $header.offsetHeight - 60)) {
+      if (currentTop > 56) {
         if (flag === '') {
           $header.classList.add('nav-fixed')
           $rightside.classList.add('rightside-show')
@@ -490,13 +489,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } else {
         flag = ''
-        $header.classList.remove('nav-fixed', 'nav-visible')
+        if (currentTop === 0) {
+          $header.classList.remove('nav-fixed', 'nav-visible')
+        }
         $rightside.classList.remove('rightside-show')
       }
 
       isShowPercent && rightsideScrollPercent(currentTop)
       checkDocumentHeight()
-    }, 100)
+    }, 300)
 
     btf.addEventListenerPjax(window, 'scroll', scrollTask, { passive: true })
   }
