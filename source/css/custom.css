@@ -709,10 +709,9 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
   }
 }
 
-/* Slightly more compact pagination buttons, including prev/next arrows. */
+/* Slightly reduce pagination button boxes; keep numeral font and original spacing. */
 .layout #pagination .pagination > * {
   width: 36px;
   height: 36px;
   line-height: 36px;
-  margin: 0 5px;
 }
