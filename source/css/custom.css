@@ -783,3 +783,10 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
     animation: none;
   }
 }
+
+/* Align homepage article-to-sidebar gap with the 20px spacing between cards. */
+@media (min-width: 901px) {
+  #content-inner.layout > #aside-content {
+    padding-left: 20px;
+  }
+}

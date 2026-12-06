@@ -23,7 +23,8 @@ avatar:
   img: https://github.com/lgao1024.png
   effect: false
 
-# 首页：摘要自动截取正文的首个普通段落（见 scripts/first-body-paragraph.js）
+# 首页：隐藏 Banner，只保留主题原有的 60px 顶栏区域；摘要截取正文首段。
+index_img: false
 index_top_img_height: 260px
 index_site_info_top: 40%
 index_layout: 3
@@ -127,7 +128,7 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css" media="print" onload="this.media='all'">
     - <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css"></noscript>
-    - <link rel="stylesheet" href="/css/custom.css?v=25">
+    - <link rel="stylesheet" href="/css/custom.css?v=26">
   bottom:
     - <script src="/js/docked-title.js?v=1" defer></script>
     - <script src="/js/pagination-bounce.js?v=1" defer></script>
