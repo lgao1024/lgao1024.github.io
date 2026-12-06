@@ -43,6 +43,11 @@ cover:
   aside_enable: false
   archives_enable: false
 
+# 首页文章元信息：只显示日期，不显示“发表于”标签
+post_meta:
+  page:
+    label: false
+
 # 侧栏：分类索引 + 标签索引；个人介绍保留在“关于”页面
 aside:
   enable: true
@@ -122,6 +127,6 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css" media="print" onload="this.media='all'">
     - <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css"></noscript>
-    - <link rel="stylesheet" href="/css/custom.css?v=15">
+    - <link rel="stylesheet" href="/css/custom.css?v=16">
   bottom:
     - <script src="/js/docked-title.js?v=1" defer></script>

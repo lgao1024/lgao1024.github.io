@@ -487,7 +487,7 @@ html[data-theme="dark"] {
   flex-direction: column;
   align-items: stretch;
   width: 100%;
-  padding: 28px 32px;
+  padding: 16px;
 }
 
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .article-title {
@@ -496,7 +496,7 @@ html[data-theme="dark"] {
   max-width: 100%;
   position: relative;
   z-index: 2;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   color: var(--reading-text);
   font-size: 19px;
   font-weight: 600;
@@ -528,7 +528,7 @@ html[data-theme="dark"] {
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .content {
   order: 2;
   display: -webkit-box;
-  margin: 0 0 22px;
+  margin: 0 0 32px;
   color: var(--reading-muted);
   font-size: 16px;
   line-height: 1.65;
@@ -569,7 +569,7 @@ html[data-theme="dark"] {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .index-card-tag {
   position: relative;
@@ -600,14 +600,14 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
 
 @media (max-width: 768px) {
   #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) > .recent-post-info.no-cover {
-    padding: 22px 22px 24px;
+    padding: 16px;
   }
   #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .article-title {
     margin-bottom: 12px;
     font-size: 18px;
   }
   #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .content {
-    margin-bottom: 18px;
+    margin-bottom: 24px;
     font-size: 15px;
   }
   #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .index-card-tag {
