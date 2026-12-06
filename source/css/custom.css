@@ -850,30 +850,30 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
   animation: none !important;
 }
 
-/* Visible 24px entrance; hover lift is gated until 100ms after each card finishes. */
+/* Visible 24px entrance; hover starts immediately once each card finishes. */
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) {
-  animation: homepageCardRise .9s cubic-bezier(.22, .61, .36, 1) backwards;
+  animation: homepageCardRise .3s cubic-bezier(.22, .61, .36, 1) backwards;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(2) {
-  animation-delay: 110ms;
+  animation-delay: 500ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(3) {
-  animation-delay: 220ms;
+  animation-delay: 1000ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(4) {
-  animation-delay: 330ms;
+  animation-delay: 1500ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(5) {
-  animation-delay: 440ms;
+  animation-delay: 2000ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(6) {
-  animation-delay: 550ms;
+  animation-delay: 2500ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(7) {
-  animation-delay: 660ms;
+  animation-delay: 3000ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(8) {
-  animation-delay: 770ms;
+  animation-delay: 3500ms;
 }
 @keyframes homepageCardRise {
   from {
