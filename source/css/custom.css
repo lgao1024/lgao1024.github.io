@@ -466,29 +466,42 @@ body {
 }
 
 /* Achuan-2's tag index: plain word cloud with font size tied to frequency. */
+/* Colored tag cloud: gentle fisheye hover, with each label retaining its color. */
 #aside-content .card-tags .card-tag-cloud {
+  position: relative;
   margin: 0;
   padding: 12px 16px;
   border-radius: 12px;
+  overflow: visible;
+  isolation: isolate;
   background: rgba(255, 255, 255, .6);
   box-shadow: none;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 #aside-content .card-tags .card-tag-cloud a {
-  display: inline;
+  position: relative;
+  z-index: 0;
+  display: inline-block;
   padding: 0 3px 0 0;
   color: var(--tag-cloud-color, #4d4d4d) !important;
   font-weight: 400;
   line-height: 1.5;
   text-decoration: none;
   box-shadow: none !important;
-  transform: none !important;
-  transition: color .2s ease-out;
+  transform-origin: center;
+  will-change: transform, filter, opacity;
+  transition:
+    transform .22s cubic-bezier(.22, 1, .36, 1),
+    filter .22s ease,
+    opacity .22s ease;
 }
 #aside-content .card-tags .card-tag-cloud a:hover {
-  color: var(--reading-accent) !important;
+  color: var(--tag-cloud-color, #4d4d4d) !important;
   text-decoration: none;
+}
+#aside-content .card-tags .card-tag-cloud a.tag-cloud-hovered {
+  z-index: 3;
 }
 
 html[data-theme="dark"] #aside-content .card-categories ul.card-category-list,
@@ -511,7 +524,7 @@ html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > 
   color: var(--reading-accent) !important;
 }
 html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a:hover {
-  color: var(--reading-accent) !important;
+  color: var(--tag-cloud-color-dark, #b3b3b3) !important;
 }
 
 /* Taxonomy overview pages: text-forward styling inspired by Achuan-2. */
@@ -928,4 +941,11 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
 #recent-posts.card-entrance-managed > .recent-post-items > .recent-post-item.card-enter-pending {
   opacity: 0;
   translate: 0 24px;
+}
+
+/* The tags remain readable and keyboard-focusable without motion. */
+@media (prefers-reduced-motion: reduce) {
+  #aside-content .card-tags .card-tag-cloud a {
+    transition: none;
+  }
 }
