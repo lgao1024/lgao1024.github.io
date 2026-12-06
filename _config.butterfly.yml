@@ -23,12 +23,12 @@ avatar:
   img: https://github.com/lgao1024.png
   effect: false
 
-# 首页：收紧布局、减少过长摘要
+# 首页：摘要自动截取正文的首个普通段落（见 scripts/first-body-paragraph.js）
 index_top_img_height: 260px
 index_site_info_top: 40%
 index_layout: 3
 index_post_content:
-  method: 2
+  method: 3
   length: 180
 
 subtitle:

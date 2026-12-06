@@ -107,10 +107,10 @@ mixin indexPostUI()
                         span.artalk-count(data-page-key=url_for(link))
                           i.fa-solid.fa-spinner.fa-spin
 
-            //- Display the article introduction on homepage
-            - const content = postDesc(article)
-            if content
-              .content!=content
+            //- First normal body paragraph; ignore front-matter descriptions and leading callouts.
+            - const excerpt = firstBodyParagraph(article)
+            if excerpt
+              .content= excerpt
             //- Keep tag links independent of the article-wide stretched title link.
             if article.tags && article.tags.data.length > 0
               .index-card-tags
