@@ -708,3 +708,12 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
     font-size: 13px;
   }
 }
+
+/* Slightly more compact pagination buttons, including prev/next arrows. */
+.layout #pagination .pagination > * {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  margin: 0 5px;
+  font-size: 14px;
+}
