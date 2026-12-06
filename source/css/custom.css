@@ -530,7 +530,7 @@ html[data-theme="dark"] {
   display: -webkit-box;
   margin: 0 0 32px;
   color: var(--reading-muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   max-height: 4.5em;
   -webkit-line-clamp: 3;
@@ -608,7 +608,7 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
   }
   #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .content {
     margin-bottom: 24px;
-    font-size: 14px;
+    font-size: 16px;
   }
   #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .index-card-tag {
     font-size: 13px;
