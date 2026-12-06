@@ -50,3 +50,8 @@ aside:
   card_webinfo:
     enable: false
 
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/custom.css">
+
+
