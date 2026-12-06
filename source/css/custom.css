@@ -850,30 +850,30 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
   animation: none !important;
 }
 
-/* Visible 24px entrance; hover starts immediately once each card finishes. */
+/* Fallback stagger: 600ms rise, 200ms between cards (works without JS). */
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) {
   animation: homepageCardRise .6s cubic-bezier(.22, .61, .36, 1) backwards;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(2) {
-  animation-delay: 300ms;
+  animation-delay: 200ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(3) {
-  animation-delay: 600ms;
+  animation-delay: 400ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(4) {
-  animation-delay: 900ms;
+  animation-delay: 600ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(5) {
-  animation-delay: 1200ms;
+  animation-delay: 800ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(6) {
-  animation-delay: 1500ms;
+  animation-delay: 1000ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(7) {
-  animation-delay: 1800ms;
+  animation-delay: 1200ms;
 }
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(8) {
-  animation-delay: 2100ms;
+  animation-delay: 1400ms;
 }
 @keyframes homepageCardRise {
   from {
@@ -892,9 +892,13 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
   }
 }
 
-/* Delay the card-level hover lift and shadow until its entrance finishes.
-   The JS gate only activates when the script is running; links stay clickable. */
-#recent-posts.card-hover-gated > .recent-post-items > .recent-post-item:not(.ads-wrap):not(.hover-ready):hover {
-  transform: none;
-  box-shadow: var(--card-box-shadow);
+/* JS drives the same stagger with mouse-enter interruption.
+   Pending cards are hidden only visually; pointer hit testing stays available.
+   Hover lift and shadow are never gated. */
+#recent-posts.card-entrance-managed > .recent-post-items > .recent-post-item:not(.ads-wrap) {
+  animation: none !important;
+}
+#recent-posts.card-entrance-managed > .recent-post-items > .recent-post-item.card-enter-pending {
+  opacity: 0;
+  translate: 0 24px;
 }
