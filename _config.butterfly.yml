@@ -55,3 +55,8 @@ inject:
     - <link rel="stylesheet" href="/css/custom.css">
 
 
+# 首页顶部横幅高度
+index_top_img_height: 280px
+
+
+
