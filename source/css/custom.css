@@ -462,7 +462,7 @@ body {
 #aside-content .card-tags .card-tag-cloud a {
   display: inline;
   padding: 0 3px 0 0;
-  color: #4d4d4d !important;
+  color: var(--tag-cloud-color, #4d4d4d) !important;
   font-weight: 400;
   line-height: 1.5;
   text-decoration: none;
@@ -482,9 +482,11 @@ html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud {
 html[data-theme="dark"] #aside-content .card-categories ul.card-category-list {
   box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
 }
-html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li > a,
-html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a {
+html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li > a {
   color: #b3b3b3 !important;
+}
+html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a {
+  color: var(--tag-cloud-color-dark, #b3b3b3) !important;
 }
 html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li.card-category-list-item > a:hover {
   color: #b3b3b3 !important;
