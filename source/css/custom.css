@@ -7,6 +7,11 @@
   font-display: swap;
 }
 
+/* Light page background beneath article cards; keep cards and buttons unchanged. */
+html:not([data-theme="dark"]) {
+  --global-bg: #F9FAFB;
+}
+
 /* 首页视觉和文章排版 */
 #page-header.full_page {
   background-color: #526D82;
