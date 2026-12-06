@@ -132,4 +132,4 @@ inject:
   bottom:
     - <script src="/js/docked-title.js?v=1" defer></script>
     - <script src="/js/pagination-bounce.js?v=1" defer></script>
-    - <script src="/js/card-entry.js?v=1" defer></script>
+    - <script src="/js/card-entry.js?v=2" defer></script>
