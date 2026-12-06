@@ -99,7 +99,7 @@ darkmode:
 theme_color:
   enable: true
   main: "#526D82"
-  paginator: "#006cac"
+  paginator: "#75899B"
   button_hover: "#405B70"
   link_color: "#526D82"
   text_selection: "#6C90A7"
@@ -127,6 +127,6 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css" media="print" onload="this.media='all'">
     - <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css"></noscript>
-    - <link rel="stylesheet" href="/css/custom.css?v=22">
+    - <link rel="stylesheet" href="/css/custom.css?v=23">
   bottom:
     - <script src="/js/docked-title.js?v=1" defer></script>

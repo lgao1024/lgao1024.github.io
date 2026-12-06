@@ -715,3 +715,9 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
   height: 36px;
   line-height: 36px;
 }
+
+/* Match the visible gray of the right-side settings button for pagination. */
+.layout #pagination .pagination > *:not(.space):hover {
+  background: #75899B;
+  color: #fff;
+}
