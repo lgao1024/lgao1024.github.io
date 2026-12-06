@@ -1,4 +1,4 @@
-/* Fixed 200ms card start schedule; hovering ends only that card's entrance. */
+/* Stagger card entrances; a hovered card animates into hover before the next starts. */
 (() => {
   const DURATION = 600;
   const STAGGER = 200;
@@ -18,10 +18,19 @@
 
     const states = cards.map(card => ({ card, status: 'pending', animation: null }));
     const controller = new AbortController();
-    const timers = [];
     let alive = true;
+    let timer = null;
+    let nextIndex = 0;
 
-    function finish(index) {
+    function scheduleNext() {
+      if (!alive || timer !== null || nextIndex >= states.length) return;
+      timer = setTimeout(() => {
+        timer = null;
+        startNext();
+      }, STAGGER);
+    }
+
+    function finish(index, scheduleAfterHover = false) {
       if (!alive) return;
       const item = states[index];
       if (item.status === 'done') return;
@@ -30,18 +39,74 @@
       item.animation?.cancel();
       item.animation = null;
       item.card.classList.remove('card-enter-pending');
+
+      // A hovered card postpones the next entrance until the hover
+      // animation finishes; then a fresh 200ms interval begins.
+      if (scheduleAfterHover) scheduleNext();
     }
 
-    function startCard(index) {
+    function animateHover(index, fromCurrent = false) {
       if (!alive) return;
       const item = states[index];
-      // Hovering a card early only skips that card; other scheduled start
-      // times remain at their original index * 200ms offsets.
-      if (item.status === 'done') return;
+      if (item.status === 'done' || item.status === 'hover-playing') return;
+
+      // Pause the ordinary stagger while this card enters hover.
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+
+      const card = item.card;
+      const computed = getComputedStyle(card);
+      const normalShadow = computed.getPropertyValue('--card-box-shadow').trim()
+        || '0 1px 2px rgba(0, 0, 0, .1)';
+      const hoverShadow = computed.getPropertyValue('--card-hover-box-shadow').trim()
+        || '0 12px 20px -4px rgba(0, 0, 0, .15)';
+      const from = fromCurrent ? {
+        opacity: computed.opacity,
+        translate: computed.translate === 'none' ? '0 0' : computed.translate,
+        transform: computed.transform,
+        boxShadow: computed.boxShadow
+      } : {
+        opacity: '0',
+        translate: '0 24px',
+        transform: 'translate3d(0, 0, 0)',
+        boxShadow: normalShadow
+      };
+
+      item.animation?.cancel();
+      item.status = 'hover-playing';
+      card.classList.remove('card-enter-pending');
+
+      const animation = card.animate([
+        from,
+        {
+          opacity: 1,
+          translate: '0 0',
+          transform: 'translate3d(0, -2px, 0)',
+          boxShadow: hoverShadow
+        }
+      ], {
+        duration: DURATION,
+        easing: 'cubic-bezier(.22, .61, .36, 1)',
+        fill: 'both'
+      });
+      item.animation = animation;
+      animation.finished.then(() => finish(index, true), () => {});
+    }
+
+    function startNext() {
+      if (!alive || nextIndex >= states.length) return;
+      const index = nextIndex++;
+      const item = states[index];
+      if (item.card.matches(':hover')) {
+        // Hover is applied only at this card's normal turn, never early.
+        animateHover(index);
+        return;
+      }
 
       item.status = 'playing';
       item.card.classList.remove('card-enter-pending');
-
       const animation = item.card.animate([
         { opacity: 0, translate: '0 24px' },
         { opacity: 1, translate: '0 0' }
@@ -52,19 +117,24 @@
       });
       item.animation = animation;
       animation.finished.then(() => finish(index), () => {});
+
+      // Ordinary entrances still overlap at their original 200ms interval.
+      scheduleNext();
     }
 
     root.classList.add('card-entrance-managed');
     states.forEach((item, index) => {
       item.card.classList.add('card-enter-pending');
-      item.card.addEventListener('mouseenter', () => finish(index), {
-        signal: controller.signal
-      });
+      item.card.addEventListener('mouseenter', () => {
+        // A waiting card stays hidden until its scheduled turn.
+        // A playing card blends into its hover state rather than snapping.
+        if (item.status === 'playing') animateHover(index, true);
+      }, { signal: controller.signal });
     });
 
     dispose = () => {
       alive = false;
-      timers.forEach(clearTimeout);
+      clearTimeout(timer);
       controller.abort();
       states.forEach(item => {
         item.animation?.cancel();
@@ -73,16 +143,7 @@
       root.classList.remove('card-entrance-managed');
     };
 
-    // The schedule is based on card order, not on the previous card's finish.
-    startCard(0);
-    for (let index = 1; index < states.length; index++) {
-      timers.push(setTimeout(() => startCard(index), index * STAGGER));
-    }
-
-    // A reload may occur while the mouse is already resting on a card.
-    states.forEach((item, index) => {
-      if (item.card.matches(':hover')) finish(index);
-    });
+    startNext();
   }
 
   document.addEventListener('pjax:complete', init);
