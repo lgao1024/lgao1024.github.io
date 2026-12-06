@@ -12,12 +12,12 @@ nav:
 
 # 社交图标
 social:
-  fa-brands fa-github: https://github.com/lgao1024 || GitHub || '#64748b'
-  fa-brands fa-zhihu: https://www.zhihu.com/people/lgao1024 || 知乎 || '#0084ff'
+  fab fa-github: https://github.com/lgao1024 || GitHub || '#64748b'
+  fab fa-zhihu: https://www.zhihu.com/people/lgao1024 || 知乎 || '#0084ff'
 
 # 作者头像使用 GitHub 公开头像
 avatar:
-  img: https://avatars.githubusercontent.com/u/210397491?v=4
+  img: https://github.com/lgao1024.png
   effect: false
 
 # 首页：收紧布局、减少过长摘要
