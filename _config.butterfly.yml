@@ -109,4 +109,4 @@ footer:
 
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css?v=3">
+    - <link rel="stylesheet" href="/css/custom.css?v=4">
