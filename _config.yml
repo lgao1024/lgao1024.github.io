@@ -4,9 +4,9 @@
 
 # Site
 title: Lei's Blog
-subtitle: ''
-description: Lei's blog
-keywords:
+subtitle: '研究 · 技术 · 长期笔记'
+description: 科研、技术实践与工具使用笔记
+keywords: 技术实践, 研究笔记, Hexo, GitHub Pages
 author: Lei Gao
 language: zh-CN
 timezone: 'Asia/Shanghai'

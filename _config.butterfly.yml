@@ -1,70 +1,111 @@
-# 网站图标设置
-favicon: /img/favicon.ico  # 网站图标，显示在浏览器标签页
+# 网站基础配置
+favicon: /img/favicon.ico
 
-# 导航菜单设置
+# 顶部导航：只保留实际存在的入口
 menu:
-  首页: /                   # 首页链接
-  归档: /archives/          # 文章归档
-  分类: /categories/        # 文章分类
-  标签: /tags/              # 文章标签
-  关于: /about/             # 关于页面
+  首页: / || fas fa-house
+  文章: /archives/ || fas fa-book-open
+  关于: /about/ || fas fa-user
 
-# 社交链接设置
+nav:
+  fixed: true
+
+# 社交图标
 social:
-  fab fa-github: https://github.com/lgao1024 || GitHub || '#24292e'
-  fab fa-zhihu: https://www.zhihu.com/people/lgao1024 || 知乎 || '#0084ff'
+  fa-brands fa-github: https://github.com/lgao1024 || GitHub || '#64748b'
+  fa-brands fa-zhihu: https://www.zhihu.com/people/lgao1024 || 知乎 || '#0084ff'
 
+# 作者头像使用 GitHub 公开头像
+avatar:
+  img: https://avatars.githubusercontent.com/u/210397491?v=4
+  effect: false
+
+# 首页：收紧布局、减少过长摘要
+index_top_img_height: 260px
+index_site_info_top: 40%
+index_layout: 3
+index_post_content:
+  method: 2
+  length: 180
+
+subtitle:
+  enable: true
+  effect: false
+  source: false
+  sub:
+    - 研究 · 技术实践 · 工具与长期笔记
+
+cover:
+  index_enable: false
+  aside_enable: false
+  archives_enable: false
+
+# 侧栏：仅保留作者卡片
+aside:
+  enable: true
+  mobile: false
+  card_author:
+    enable: true
+    description: 记录学习、研究与技术实践
+    button:
+      enable: true
+      icon: fa-brands fa-github
+      text: GitHub
+      link: https://github.com/lgao1024
+  card_announcement:
+    enable: false
+  card_recent_post:
+    enable: false
+  card_categories:
+    enable: false
+  card_tags:
+    enable: false
+  card_archives:
+    enable: false
+  card_webinfo:
+    enable: false
+
+# 本地搜索：索引由 scripts/search-index.js 构建
+search:
+  use: local_search
+  placeholder: 搜索文章
+  local_search:
+    preload: false
+    top_n_per_article: 1
+    unescape: false
+    pagination:
+      enable: false
+      hitsPerPage: 8
+
+post_edit:
+  enable: true
+  url: https://github.com/lgao1024/lgao1024.github.io/edit/main/source/
+
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: 1
+
+theme_color:
+  enable: true
+  main: "#526D82"
+  paginator: "#526D82"
+  button_hover: "#405B70"
+  link_color: "#526D82"
+  text_selection: "#6C90A7"
 
 busuanzi:
   site_uv: false
   site_pv: false
   page_pv: false
 
-
-aside:
-  enable: true
-
-  card_author:
+footer:
+  owner:
     enable: true
-    button:
-      enable: true
-      icon: fab fa-github
-      text: GitHub
-      link: https://github.com/lgao1024
-
-  card_announcement:
-    enable: false
-
-  card_recent_post:
-    enable: false
-
-  card_categories:
-    enable: false
-
-  card_tags:
-    enable: false
-
-  card_archives:
-    enable: false
-
-  card_webinfo:
+    since: 2025
+  copyright:
     enable: false
 
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css">
-
-
-# 首页顶部横幅高度
-index_top_img_height: 280px
-
-
-# 主题配色
-theme_color:
-  enable: true
-  main: "#526D82"
-  button_hover: "#405B70"
-  link_color: "#526D82"
-
-
-
+    - <link rel="stylesheet" href="/css/custom.css?v=3">

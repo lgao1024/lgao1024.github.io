@@ -1,53 +1,69 @@
-
-/* 首页文章卡片自适应高度 */
+/* 首页视觉和文章排版 */
+#page-header.full_page {
+  background-color: #526D82;
+  background-image: linear-gradient(125deg, #39566C 0%, #5B7B92 100%) !important;
+}
+#page-header.full_page::before {
+  background-color: rgba(11, 26, 40, 0.08) !important;
+}
 #recent-posts > .recent-post-items .recent-post-item {
   height: auto;
   min-height: 0;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-
-/* 缩小文章内部留白 */
-#recent-posts > .recent-post-items
-.recent-post-item .recent-post-info {
+#recent-posts > .recent-post-items .recent-post-item:hover {
+  transform: translateY(-2px);
+}
+#recent-posts > .recent-post-items .recent-post-item .recent-post-info {
   min-height: 0;
   padding: 28px 32px;
 }
+#recent-posts .recent-post-item .article-title {
+  font-weight: 650;
+}
+#recent-posts .recent-post-item .content {
+  line-height: 1.8;
+}
 
+/* 作者卡片 */
+#aside-content .card-widget.card-info .avatar-img img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+#aside-content .card-widget.card-info .site-data {
+  display: none;
+}
 
-/* 页脚：浅色模式 */
+/* 页脚：保持浅灰与深色模式对比度 */
 #footer {
   background: #f5f7fa !important;
 }
-
 #footer::before {
   background: transparent !important;
 }
-
-#footer,
+#footer .footer-other,
+#footer .footer-other *,
 #footer a {
-  color: #64748b !important;
+  color: #59687a !important;
 }
-
-/* 页脚：深色模式 */
+#footer .footer-other {
+  padding: 26px 16px;
+}
 html[data-theme="dark"] #footer {
   background: #171c26 !important;
 }
-
-html[data-theme="dark"] #footer,
-html[data-theme="dark"] #footer a {
-  color: #aab4c3 !important;
-}
-
-
-
-/* 修复页脚文字颜色 */
-#footer .footer-other,
-#footer .footer-other * {
-  color: #64748b !important;
-}
-
-/* 深色模式 */
 html[data-theme="dark"] #footer .footer-other,
-html[data-theme="dark"] #footer .footer-other * {
+html[data-theme="dark"] #footer .footer-other *,
+html[data-theme="dark"] #footer a {
   color: #cbd5e1 !important;
 }
 
+@media (max-width: 768px) {
+  #page-header.full_page { height: 230px; }
+  #recent-posts > .recent-post-items .recent-post-item .recent-post-info {
+    padding: 20px 22px;
+  }
+  #aside-content { display: none; }
+}
