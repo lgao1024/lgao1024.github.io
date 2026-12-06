@@ -99,7 +99,7 @@ darkmode:
 theme_color:
   enable: true
   main: "#526D82"
-  paginator: "#526D82"
+  paginator: "#006cac"
   button_hover: "#405B70"
   link_color: "#526D82"
   text_selection: "#6C90A7"
