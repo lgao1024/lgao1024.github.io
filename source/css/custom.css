@@ -842,3 +842,53 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
 #page-header #nav {
   opacity: 1 !important;
 }
+
+/* Remove Butterfly's page-wide bottom-top entrance now that the banner is gone.
+   Only individual homepage article cards animate when a page is loaded. */
+#content-inner,
+#footer {
+  animation: none !important;
+}
+
+/* Subtle, staggered entrance for the eight homepage posts per page.
+   'backwards' keeps the hover lift functional after each entrance completes. */
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) {
+  animation: homepageCardRise .6s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(2) {
+  animation-delay: 65ms;
+}
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(3) {
+  animation-delay: 130ms;
+}
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(4) {
+  animation-delay: 195ms;
+}
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(5) {
+  animation-delay: 260ms;
+}
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(6) {
+  animation-delay: 325ms;
+}
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(7) {
+  animation-delay: 390ms;
+}
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):nth-child(8) {
+  animation-delay: 455ms;
+}
+@keyframes homepageCardRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) {
+    animation: none !important;
+  }
+}
