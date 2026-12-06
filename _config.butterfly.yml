@@ -22,9 +22,31 @@ busuanzi:
 
 
 aside:
+  enable: true
+
   card_author:
+    enable: true
     button:
       enable: true
       icon: fab fa-github
       text: GitHub
       link: https://github.com/lgao1024
+
+  card_announcement:
+    enable: false
+
+  card_recent_post:
+    enable: false
+
+  card_categories:
+    enable: false
+
+  card_tags:
+    enable: false
+
+  card_archives:
+    enable: false
+
+  card_webinfo:
+    enable: false
+
