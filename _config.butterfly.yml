@@ -59,4 +59,12 @@ inject:
 index_top_img_height: 280px
 
 
+# 主题配色
+theme_color:
+  enable: true
+  main: "#526D82"
+  button_hover: "#405B70"
+  link_color: "#526D82"
+
+
 
