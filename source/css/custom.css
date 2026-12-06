@@ -18,10 +18,6 @@
 #recent-posts > .recent-post-items .recent-post-item {
   height: auto;
   min-height: 0;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-#recent-posts > .recent-post-items .recent-post-item:hover {
-  transform: translateY(-2px);
 }
 #recent-posts > .recent-post-items .recent-post-item .recent-post-info {
   min-height: 0;
@@ -439,23 +435,47 @@ body {
   transform: none;
 }
 
-/* Achuan-inspired low-elevation card shadows.
-   Butterfly's default shadows spread 6px in every direction; keep them tight
-   and gently weighted toward the bottom instead. */
+/* Restrict the reading area's desktop width to 75% of Butterfly's default.
+   Main layout: 1200 -> 900px; pages without a sidebar: 1000 -> 750px.
+   Keep the mobile layout full width and centred automatically. */
+@media (min-width: 901px) {
+  #content-inner.layout {
+    max-width: 900px;
+  }
+  #content-inner.layout.hide-aside {
+    max-width: 750px;
+  }
+}
+
+/* Rounded cards: clearer downward shadow without the wide grey halo. */
 :root {
-  --card-box-shadow: 0 2px 4px rgba(0, 0, 0, .075), 0 0 0 1px rgba(0, 0, 0, .025);
-  --card-hover-box-shadow: 0 4px 10px rgba(0, 0, 0, .095), 0 0 0 1px rgba(0, 0, 0, .04);
+  --card-box-shadow: 0 4px 11px rgba(28, 39, 52, .12), 0 1px 3px rgba(28, 39, 52, .035);
+  --card-hover-box-shadow: 0 12px 28px rgba(28, 39, 52, .17), 0 4px 9px rgba(28, 39, 52, .075);
 }
-
 html[data-theme="dark"] {
-  --card-box-shadow: 0 2px 5px rgba(0, 0, 0, .22), 0 0 0 1px rgba(255, 255, 255, .045);
-  --card-hover-box-shadow: 0 4px 11px rgba(0, 0, 0, .30), 0 0 0 1px rgba(255, 255, 255, .065);
+  --card-box-shadow: 0 4px 11px rgba(0, 0, 0, .28), 0 0 0 1px rgba(255, 255, 255, .045);
+  --card-hover-box-shadow: 0 12px 28px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .065);
 }
 
-/* Retain a calm hover instead of lifting every article card. */
-#recent-posts > .recent-post-items .recent-post-item {
-  transition: box-shadow .28s ease, transform .28s ease;
+/* A slower ease-out yields a more natural lift and settle on hover. */
+#recent-posts > .recent-post-items .recent-post-item,
+#aside-content .card-widget,
+#content-inner.layout > div:first-child:not(.nc) {
+  transition:
+    box-shadow .56s cubic-bezier(.22, 1, .36, 1),
+    transform .56s cubic-bezier(.22, 1, .36, 1);
 }
 #recent-posts > .recent-post-items .recent-post-item:hover {
-  transform: none;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #recent-posts > .recent-post-items .recent-post-item,
+  #aside-content .card-widget,
+  #content-inner.layout > div:first-child:not(.nc) {
+    transition: none !important;
+  }
+  #recent-posts > .recent-post-items .recent-post-item:hover {
+    transform: none;
+  }
 }
