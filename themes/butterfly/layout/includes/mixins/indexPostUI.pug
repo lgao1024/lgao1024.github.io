@@ -46,7 +46,7 @@ mixin indexPostUI()
                 span.article-meta
                   span.article-meta-separator |
                   each item, index in article.categories.data
-                    i.fas.fa-inbox
+                    i.fas.fa-folder
                     a(href=url_for(item.path)).article-meta__categories #[=item.name]
                     if index < article.categories.data.length - 1
                       i.fas.fa-angle-right.article-meta-link
@@ -111,6 +111,11 @@ mixin indexPostUI()
             - const content = postDesc(article)
             if content
               .content!=content
+            //- Keep tag links independent of the article-wide stretched title link.
+            if article.tags && article.tags.data.length > 0
+              .index-card-tags
+                each tag in article.tags.data
+                  a.index-card-tag(href=url_for(tag.path) title=tag.name)= '#' + tag.name
 
         if theme.ad && theme.ad.index
           if (index + 1) % 3 === 0
