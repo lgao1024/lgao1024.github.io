@@ -382,13 +382,13 @@ body {
   margin: 0;
 }
 
-/* Achuan-2's folder list: soft fixed shadow, 12px radius, 16px rows. */
+/* Category panel matches the tag panel's subtle translucent background. */
 #aside-content .card-categories ul.card-category-list {
   margin: 0;
   padding: 12px 20px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, .78);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .10);
+  background: rgba(255, 255, 255, .6);
+  box-shadow: none;
   transition: none;
 }
 /* The folder sits outside the link; only name + count are clickable. */
@@ -506,9 +506,6 @@ body {
 html[data-theme="dark"] #aside-content .card-categories ul.card-category-list,
 html[data-theme="dark"] #aside-content .card-tags .card-tag-cloud {
   background: var(--card-bg);
-}
-html[data-theme="dark"] #aside-content .card-categories ul.card-category-list {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
 }
 html[data-theme="dark"] #aside-content .card-categories ul.card-category-list > li > a {
   color: #b3b3b3 !important;
