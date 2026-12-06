@@ -790,3 +790,14 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
     padding-left: 20px;
   }
 }
+
+/* Banner-free homepage: 20px between the fixed 60px navbar and first card,
+   matching the existing 20px spacing between article cards. The pagination
+   links use #content-inner, so account for the fixed navbar on anchor jumps. */
+#page-header.not-top-img:has(+ #content-inner.layout > #recent-posts) {
+  margin-bottom: 0;
+}
+#content-inner.layout:has(> #recent-posts) {
+  padding-top: 20px;
+  scroll-margin-top: 60px;
+}
