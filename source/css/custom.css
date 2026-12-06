@@ -892,7 +892,7 @@ html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #
   }
 }
 
-/* Delay the card-level hover lift and shadow until its entrance finishes + 100ms.
+/* Delay the card-level hover lift and shadow until its entrance finishes.
    The JS gate only activates when the script is running; links stay clickable. */
 #recent-posts.card-hover-gated > .recent-post-items > .recent-post-item:not(.ads-wrap):not(.hover-ready):hover {
   transform: none;

@@ -18,9 +18,7 @@
       }
 
       const enableHover = () => {
-        window.setTimeout(() => {
-          if (card.isConnected) card.classList.add('hover-ready');
-        }, 100);
+        if (card.isConnected) card.classList.add('hover-ready');
       };
       animation.finished.then(enableHover, enableHover);
     });
