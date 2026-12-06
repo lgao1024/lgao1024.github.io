@@ -127,6 +127,6 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css" media="print" onload="this.media='all'">
     - <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css"></noscript>
-    - <link rel="stylesheet" href="/css/custom.css?v=18">
+    - <link rel="stylesheet" href="/css/custom.css?v=19">
   bottom:
     - <script src="/js/docked-title.js?v=1" defer></script>
