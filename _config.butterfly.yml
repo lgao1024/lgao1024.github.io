@@ -8,7 +8,7 @@ menu:
   关于: /about/ || fas fa-user
 
 nav:
-  fixed: false
+  fixed: true
   display_post_title: false
 
 # 社交图标
@@ -109,4 +109,4 @@ footer:
 
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css?v=4">
+    - <link rel="stylesheet" href="/css/custom.css?v=5">

@@ -72,26 +72,49 @@ html[data-theme="dark"] #footer a {
   display: none !important;
 }
 
-/* Keep navigation at the top of its header; never turn it into a floating bar. */
-#page-header:not(.fixed) #nav {
-  position: absolute !important;
+/* Sticky navigation: stable position, smoothly changing surface */
+#page-header.fixed #nav {
+  position: fixed !important;
   top: 0 !important;
   transform: none !important;
-  background: transparent !important;
+  transition: background-color .38s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .38s cubic-bezier(.22, 1, .36, 1),
+              backdrop-filter .38s ease !important;
+}
+#page-header.fixed:not(.nav-fixed):not(.not-top-img) #nav {
+  background-color: transparent !important;
   box-shadow: none !important;
-  backdrop-filter: none !important;
-  transition: opacity .25s ease !important;
+  backdrop-filter: blur(0) !important;
+  -webkit-backdrop-filter: blur(0) !important;
 }
-
-/* Plain headers need a light surface behind their navigation. */
-#page-header.not-top-img:not(.fixed) #nav {
-  background: rgba(255,255,255,.94) !important;
+#page-header.fixed.nav-fixed #nav {
+  background-color: rgba(247, 249, 252, .94) !important;
+  box-shadow: 0 4px 18px rgba(32, 48, 65, .10) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
-
-/* Avoid changing white navigation labels to dark colors mid-scroll on hero pages. */
-#page-header:not(.not-top-img):not(.fixed).nav-fixed #nav a,
-#page-header:not(.not-top-img):not(.fixed).nav-fixed #nav span.site-page,
-#page-header:not(.not-top-img):not(.fixed).nav-fixed #nav .site-name,
-#page-header:not(.not-top-img):not(.fixed).nav-fixed #nav #toggle-menu {
-  color: #f3f6fa !important;
+#page-header.fixed #nav a,
+#page-header.fixed #nav span.site-page,
+#page-header.fixed #nav .site-name,
+#page-header.fixed #nav #toggle-menu {
+  transition: color .38s ease, text-shadow .38s ease !important;
+}
+html[data-theme="dark"] #page-header.fixed.nav-fixed #nav {
+  background-color: rgba(25, 32, 43, .93) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .24) !important;
+}
+html[data-theme="dark"] #page-header.fixed.nav-fixed #nav a,
+html[data-theme="dark"] #page-header.fixed.nav-fixed #nav span.site-page,
+html[data-theme="dark"] #page-header.fixed.nav-fixed #nav .site-name,
+html[data-theme="dark"] #page-header.fixed.nav-fixed #nav #toggle-menu {
+  color: #e3eaf2 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-header.fixed #nav,
+  #page-header.fixed #nav a,
+  #page-header.fixed #nav span.site-page,
+  #page-header.fixed #nav .site-name,
+  #page-header.fixed #nav #toggle-menu {
+    transition: none !important;
+  }
 }
