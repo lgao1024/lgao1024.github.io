@@ -435,18 +435,6 @@ body {
   transform: none;
 }
 
-/* Restrict the reading area's desktop width to 75% of Butterfly's default.
-   Main layout: 1200 -> 900px; pages without a sidebar: 1000 -> 750px.
-   Keep the mobile layout full width and centred automatically. */
-@media (min-width: 901px) {
-  #content-inner.layout {
-    max-width: 900px;
-  }
-  #content-inner.layout.hide-aside {
-    max-width: 750px;
-  }
-}
-
 /* Match Achuan-2's published Stellar 1.28 post-card elevation:
    normal: 0 1px 2px rgba(0,0,0,.1)
    hover:  0 12px 20px -4px rgba(0,0,0,.15), translateY(-2px)
@@ -504,6 +492,10 @@ html[data-theme="dark"] {
 
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .article-title {
   order: 1;
+  align-self: flex-start;
+  max-width: 100%;
+  position: relative;
+  z-index: 2;
   margin: 0 0 16px;
   color: var(--reading-text);
   font-size: 19px;
@@ -512,21 +504,25 @@ html[data-theme="dark"] {
   transition: color .2s ease-out;
 }
 
-/* Anchor overlay reaches the card edges without nesting the other links. */
-#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .article-title::after {
+/* A separate overlay keeps the whole card clickable without expanding
+   the title's own :hover area to cover the entire card. */
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) > .index-card-hit-area {
   position: absolute;
   z-index: 1;
   inset: 0;
-  content: "";
+  display: block;
 }
 
-#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap):hover .article-title {
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .article-title:hover {
   color: var(--reading-accent);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
 }
-#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .article-title:focus-visible::after {
+#recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .article-title:focus-visible {
   outline: 2px solid var(--reading-accent);
-  outline-offset: -3px;
-  border-radius: 12px;
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 #recent-posts > .recent-post-items > .recent-post-item:not(.ads-wrap) .recent-post-info > .content {
@@ -536,6 +532,7 @@ html[data-theme="dark"] {
   color: var(--reading-muted);
   font-size: 16px;
   line-height: 1.65;
+  max-height: 4.95em;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
