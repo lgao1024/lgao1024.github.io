@@ -1,3 +1,12 @@
+/* 代码字体：仅请求拉丁字符子集，中文仍使用系统后备字体。 */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/files/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* 首页视觉和文章排版 */
 #page-header.full_page {
   background-color: #526D82;
