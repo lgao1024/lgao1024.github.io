@@ -37,3 +37,17 @@ html[data-theme="dark"] #footer a {
   color: #aab4c3 !important;
 }
 
+
+
+/* 修复页脚文字颜色 */
+#footer .footer-other,
+#footer .footer-other * {
+  color: #64748b !important;
+}
+
+/* 深色模式 */
+html[data-theme="dark"] #footer .footer-other,
+html[data-theme="dark"] #footer .footer-other * {
+  color: #cbd5e1 !important;
+}
+
