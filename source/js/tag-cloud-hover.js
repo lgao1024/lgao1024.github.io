@@ -1,11 +1,13 @@
-/* Motion Primitives / React Bits Dock-inspired distance-to-size magnification.
- * Change the label's actual font size (not its transform) so inline layout
- * can make room for neighbors. No skew, rotation or overlapping transforms.
+/* Stable fisheye tag interaction: transform-only magnification and neighbor squeeze.
+ * Geometry is measured from the ORIGINAL inline layout, never from transformed
+ * positions. The active label is anchored; closer neighbors compress more.
  */
 (() => {
   const SELECTOR = '#aside-content .card-tags .card-tag-cloud';
-  const RADIUS = 185;
-  const MAX_SCALE = 1.27;
+  const ACTIVE_SCALE = 1.23;
+  const RADIUS = 150;
+  const SQUEEZE_X = .28;
+  const SQUEEZE_Y = .065;
   let dispose = () => {};
 
   function init() {
@@ -14,124 +16,162 @@
 
     const cloud = document.querySelector(SELECTOR);
     if (!cloud || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const links = [...cloud.querySelectorAll('a')];
+
+    const links = Array.from(cloud.querySelectorAll('a'));
     if (!links.length) return;
 
     const controller = new AbortController();
     const { signal } = controller;
+    let items = [];
+    let active = null;
+    let focused = null;
     let frame = null;
-    let pointer = null;
-    let focusTag = null;
 
-    const items = links.map(link => ({
-      link,
-      originalSize: link.style.fontSize,
-      baseSize: parseFloat(getComputedStyle(link).fontSize),
-      centerX: 0,
-      centerY: 0,
-      appliedSize: null
-    }));
-
-    const measure = () => {
-      const origin = cloud.getBoundingClientRect();
-      items.forEach(item => {
-        const rect = item.link.getBoundingClientRect();
-        item.centerX = rect.left - origin.left + rect.width / 2;
-        item.centerY = rect.top - origin.top + rect.height / 2;
+    function measure() {
+      // offsetLeft/Top and offsetWidth/Height are unaffected by transforms:
+      // labels stay on the same lines even while the fish-eye effect animates.
+      items = links.map(link => {
+        const left = link.offsetLeft;
+        const top = link.offsetTop;
+        const width = link.offsetWidth;
+        const height = link.offsetHeight;
+        return {
+          link, left, top, width, height,
+          right: left + width,
+          bottom: top + height,
+          x: left + width / 2,
+          y: top + height / 2
+        };
       });
-    };
-
-    const reset = () => {
-      if (frame !== null) cancelAnimationFrame(frame);
-      frame = null;
-      items.forEach(item => {
-        item.link.style.fontSize = item.originalSize;
-        item.link.classList.remove('tag-cloud-hovered');
-        item.appliedSize = null;
-      });
-    };
-
-    function render(x, y) {
-      frame = null;
-      let nearest = null;
-      let nearestDistance = Infinity;
-
-      items.forEach(item => {
-        // Distance falloff inspired by magnifying dock controls, adapted
-        // to two-dimensional, wrapping text instead of a one-row icon dock.
-        const dx = item.centerX - x;
-        const dy = (item.centerY - y) * 1.3;
-        const distance = Math.hypot(dx, dy);
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearest = item;
-        }
-
-        const closeness = Math.max(0, 1 - distance / RADIUS);
-        const smooth = closeness * closeness * (3 - 2 * closeness);
-        const target = item.baseSize * (1 + (MAX_SCALE - 1) * smooth);
-
-        if (item.appliedSize === null || Math.abs(target - item.appliedSize) >= .08) {
-          item.link.style.fontSize = `${target.toFixed(2)}px`;
-          item.appliedSize = target;
-        }
-      });
-      items.forEach(item =>
-        item.link.classList.toggle('tag-cloud-hovered', item === nearest && nearestDistance < RADIUS)
-      );
     }
 
-    function requestRender(x, y) {
-      if (frame !== null) cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => render(x, y));
+    const distanceToPoint = (item, x, y) => Math.hypot(
+      Math.max(item.left - x, 0, x - item.right),
+      Math.max(item.top - y, 0, y - item.bottom)
+    );
+
+    function pickTag(x, y) {
+      let closest = null;
+      let nearest = Infinity;
+      for (const item of items) {
+        const distance = distanceToPoint(item, x, y);
+        if (distance < nearest) {
+          closest = item;
+          nearest = distance;
+        }
+      }
+      // In the small gaps between tags, keep the current target until the
+      // pointer clearly enters its neighbor's area (4px hysteresis).
+      if (active && closest?.link !== active) {
+        const previous = items.find(item => item.link === active);
+        if (previous && distanceToPoint(previous, x, y) <= nearest + 4 &&
+            distanceToPoint(previous, x, y) < 14) {
+          return active;
+        }
+      }
+      return nearest <= 9 ? closest.link : null;
+    }
+
+    function distanceBetween(a, b) {
+      const dx = Math.max(0, a.left - b.right, b.left - a.right);
+      const dy = Math.max(0, a.top - b.bottom, b.top - a.bottom);
+      return Math.hypot(dx, dy * 1.35);
+    }
+
+    function applyEffect(target, force = false) {
+      if (!force && active === target) return;
+      active = target;
+      const anchor = items.find(item => item.link === target);
+
+      for (const item of items) {
+        const { link } = item;
+        link.classList.toggle('tag-cloud-hovered', !!anchor && link === target);
+
+        if (!anchor) {
+          link.style.transform = '';
+          continue;
+        }
+        if (link === target) {
+          link.style.transform = `translate3d(0, -2px, 0) scale(${ACTIVE_SCALE})`;
+          continue;
+        }
+
+        // Smooth proximity falloff based on original bounding-box edges.
+        // A long neighbor can be squeezed more than a shorter, farther one.
+        const distance = distanceBetween(anchor, item);
+        const t = Math.max(0, 1 - distance / RADIUS);
+        const influence = t * t * (3 - 2 * t);
+        if (influence < .001) {
+          link.style.transform = '';
+          continue;
+        }
+
+        const sx = 1 - SQUEEZE_X * influence;
+        const sy = 1 - SQUEEZE_Y * influence;
+        const dx = item.x - anchor.x;
+        const dy = item.y - anchor.y;
+        const sameRow = Math.abs(dy) < (anchor.height + item.height) * .4;
+        const horizontalGap = Math.max(0, Math.abs(dx) - (anchor.width + item.width) / 2);
+        const growth = (ACTIVE_SCALE - 1) * anchor.width / 2;
+        const saved = (1 - sx) * item.width / 2;
+        const necessaryPush = sameRow ? Math.max(0, growth - saved - horizontalGap + 3) : 0;
+        const tx = Math.sign(dx) * Math.min(18, (2 + necessaryPush) * influence);
+        const ty = Math.sign(dy) * (sameRow ? 0 : 3 * influence);
+
+        link.style.transform =
+          `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      }
     }
 
     function onPointerMove(event) {
-      if (event.pointerType === 'touch' || focusTag) return;
-      pointer = { x: event.clientX, y: event.clientY };
-      const origin = cloud.getBoundingClientRect();
-      requestRender(pointer.x - origin.left, pointer.y - origin.top);
+      if (event.pointerType === 'touch' || focused) return;
+      const rect = cloud.getBoundingClientRect();
+      applyEffect(pickTag(event.clientX - rect.left, event.clientY - rect.top));
     }
 
-    cloud.addEventListener('pointermove', onPointerMove, { signal });
+    cloud.addEventListener('pointermove', onPointerMove, { signal, passive: true });
     cloud.addEventListener('pointerleave', () => {
-      pointer = null;
-      if (!focusTag) reset();
+      if (!focused) applyEffect(null);
     }, { signal });
 
     cloud.addEventListener('focusin', event => {
-      const tag = event.target.closest('a');
-      if (!tag || !cloud.contains(tag)) return;
-      focusTag = tag;
-      const item = items.find(value => value.link === tag);
-      if (item) requestRender(item.centerX, item.centerY);
+      const link = event.target.closest('a');
+      if (!link || !cloud.contains(link)) return;
+      focused = link;
+      applyEffect(link);
     }, { signal });
-
     cloud.addEventListener('focusout', () => {
       requestAnimationFrame(() => {
         if (!cloud.isConnected) return;
-        focusTag = cloud.contains(document.activeElement) ? document.activeElement : null;
-        if (!focusTag) reset();
+        const link = document.activeElement.closest?.('a');
+        focused = link && cloud.contains(link) ? link : null;
+        if (focused) applyEffect(focused);
+        else applyEffect(null);
       });
     }, { signal });
 
-    const onResize = () => {
-      reset();
-      // Measure the new wrapped positions without animated size changes.
-      cloud.classList.add('tag-cloud-measuring');
-      measure();
-      cloud.classList.remove('tag-cloud-measuring');
-      if (pointer) {
-        const origin = cloud.getBoundingClientRect();
-        requestRender(pointer.x - origin.left, pointer.y - origin.top);
-      }
-    };
-    window.addEventListener('resize', onResize, { signal, passive: true });
+    function remeasure() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        measure();
+        applyEffect(active, true);
+      });
+    }
+
+    window.addEventListener('resize', remeasure, { signal, passive: true });
+    document.fonts?.ready.then(() => {
+      if (!signal.aborted) remeasure();
+    });
 
     measure();
     dispose = () => {
       controller.abort();
-      reset();
+      if (frame !== null) cancelAnimationFrame(frame);
+      items.forEach(item => {
+        item.link.style.transform = '';
+        item.link.classList.remove('tag-cloud-hovered');
+      });
     };
   }
 
