@@ -172,3 +172,176 @@ html[data-theme="dark"] #footer a {
     transition: none !important;
   }
 }
+
+/* Mofan-inspired typography scale and semantic text colours.
+   Source: mofan212.github.io generated stylesheet (2026-12).
+   Preserve Butterfly's hero contrast, layout, and existing navigation effects. */
+:root {
+  --reading-text: #282728;
+  --reading-muted: #6b7280;
+  --reading-accent: #006cac;
+}
+html[data-theme="dark"] {
+  --reading-text: #eaedf3;
+  --reading-muted: #afb9ca;
+  --reading-accent: #ff6b01;
+}
+
+body {
+  --font-color: var(--reading-text);
+  --text-highlight-color: var(--reading-text);
+  color: var(--reading-text);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* Site title and navigation: Mofan uses 24px branding, 16px links. */
+#nav #blog-info .site-name {
+  font-size: 24px;
+}
+#nav .menus_item > a,
+#nav .menus_item > span,
+#nav #search-button .site-page {
+  font-size: 16px;
+}
+#nav .nav-post-title {
+  color: var(--reading-text);
+  font-size: 17px;
+}
+
+/* Homepage typography. Keep the text on the blue-gray hero white. */
+#page-header.full_page #site-title {
+  font-size: 48px;
+  font-weight: 700;
+}
+#recent-posts > .recent-post-items .recent-post-item .recent-post-info > .article-title {
+  color: var(--reading-accent);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+#recent-posts > .recent-post-items .recent-post-item .recent-post-info > .article-title:hover {
+  color: var(--reading-accent);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+#recent-posts > .recent-post-items .recent-post-item .recent-post-info > .content {
+  color: var(--reading-text);
+  font-size: 16px;
+  line-height: 1.75;
+}
+#recent-posts > .recent-post-items .recent-post-item .recent-post-info > .article-meta-wrap,
+#recent-posts > .recent-post-items .recent-post-item .recent-post-info > .article-meta-wrap a {
+  color: var(--reading-muted);
+  font-size: 14px;
+}
+
+/* Article heading: 36px desktop / 30px mobile, like Mofan.
+   Butterfly displays this above a photo/gradient, so retain white there. */
+#page-header.post-bg #post-info .post-title {
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#post > #post-info .post-title {
+  color: var(--reading-accent);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#post > #post-info #post-meta,
+#post > #post-info #post-meta a {
+  color: var(--reading-muted);
+}
+#post-info #post-meta {
+  font-size: 14px;
+}
+
+/* Article body: Mofan's 30 / 24 / 20 / 16px heading scale. */
+#article-container {
+  color: var(--reading-text);
+  font-size: 16px;
+  line-height: 1.75;
+}
+#article-container :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--reading-text);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+#article-container h1 { font-size: 36px; font-weight: 700; }
+#article-container h2 { font-size: 30px; font-weight: 700; }
+#article-container h3 { font-size: 24px; font-weight: 700; }
+#article-container h4 { font-size: 20px; font-weight: 600; }
+#article-container h5,
+#article-container h6 { font-size: 16px; font-weight: 600; }
+#article-container :is(p, li, td, th, blockquote) {
+  color: var(--reading-text);
+  font-size: 16px;
+}
+#article-container :is(p, li, blockquote, td) > a {
+  color: var(--reading-text);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+#article-container :is(p, li, blockquote, td) > a:hover {
+  color: var(--reading-accent);
+}
+#article-container li::marker {
+  color: var(--reading-accent);
+}
+#article-container :not(pre) > code {
+  color: var(--reading-text);
+}
+#article-container :is(figcaption, .caption) {
+  color: var(--reading-muted);
+  font-size: 14px;
+}
+
+/* Archives, standalone pages, and side-column typography. */
+#page .page-title,
+#archive .article-sort-title,
+#tag .article-sort-title,
+#category .article-sort-title {
+  color: var(--reading-text);
+  font-size: 24px;
+  font-weight: 600;
+}
+#article-container .article-sort-item-title,
+.article-sort-item-title {
+  color: var(--reading-accent);
+  font-size: 18px;
+  font-weight: 500;
+}
+.article-sort-item-time,
+.article-sort-item-year,
+#aside-content .aside-list .content time,
+#aside-content .card-widget .site-data a .headline,
+#aside-content .card-widget .card-info-data {
+  color: var(--reading-muted);
+  font-size: 14px;
+}
+#aside-content .card-widget .item-headline,
+#aside-content .card-widget .author-info__name {
+  color: var(--reading-text);
+  font-size: 20px;
+  font-weight: 600;
+}
+#aside-content .card-widget .author-info__description,
+#aside-content .card-widget .announcement_content {
+  color: var(--reading-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page #site-title { font-size: 36px; }
+  #page-header.post-bg #post-info .post-title,
+  #post > #post-info .post-title { font-size: 30px; }
+  #nav #blog-info .site-name { font-size: 20px; }
+  #nav .nav-post-title { font-size: 15px; }
+  #recent-posts > .recent-post-items .recent-post-item .recent-post-info > .article-meta-wrap,
+  #recent-posts > .recent-post-items .recent-post-item .recent-post-info > .article-meta-wrap a,
+  #post-info #post-meta { font-size: 12px; }
+}

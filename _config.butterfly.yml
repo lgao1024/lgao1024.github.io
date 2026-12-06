@@ -109,6 +109,7 @@ footer:
 
 # 正文使用霞鹜文楷屏幕版，代码使用 JetBrains Mono
 font:
+  global_font_size: 16px
   font_family: '"LXGW WenKai Screen", "PingFang SC", "Microsoft YaHei", sans-serif'
   code_font_family: '"JetBrains Mono", Consolas, "Courier New", monospace'
 
@@ -117,6 +118,6 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css" media="print" onload="this.media='all'">
     - <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web@1.530.0/lxgwwenkaiscreen/result.css"></noscript>
-    - <link rel="stylesheet" href="/css/custom.css?v=8">
+    - <link rel="stylesheet" href="/css/custom.css?v=9">
   bottom:
     - <script src="/js/docked-title.js?v=1" defer></script>
