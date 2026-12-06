@@ -818,3 +818,16 @@ html[data-theme="dark"] #recent-posts .index-card-tag:hover {
     flex-shrink: 0;
   }
 }
+
+/* The homepage has no banner: keep the navbar frosted from first paint.
+   Preserve ordinary nav hover feedback while removing the scroll-state fade. */
+#page-header.not-top-img:has(+ #content-inner.layout > #recent-posts) #nav {
+  background: rgba(255, 255, 255, .8) !important;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  box-shadow: 0 5px 6px -5px rgba(133, 133, 133, .6);
+  transition: none !important;
+}
+html[data-theme="dark"] #page-header.not-top-img:has(+ #content-inner.layout > #recent-posts) #nav {
+  background: rgba(18, 18, 18, .8) !important;
+}
