@@ -15,7 +15,7 @@ module.exports = {
   deploy: {
     platform: 'local',
     local: {
-      outputDir: './source/_posts',
+      outputDir: './source/_posts/notion',
       filename: 'title',
       format: 'markdown',
       frontMatter: {
