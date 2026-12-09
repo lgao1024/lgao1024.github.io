@@ -6,3 +6,7 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
+
+# Local Elog credentials (never commit tokens)
+.elog.env
+.env
